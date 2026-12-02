@@ -7,111 +7,265 @@
 <meta name="description" content="MOCOCOの制作サンプル（モデルケース）として制作した、架空の雑貨EC店舗のデモサイトです。">
 <style>
 :root{
-  --ink:#2f2a26; --muted:#7a7268; --line:#e7e0d5; --bg:#faf7f2; --card:#fff;
-  --accent:#b4552d; --accent-d:#96431f; --sage:#7d8b6a; --gold:#c99a3c;
-  --radius:14px; --shadow:0 8px 28px rgba(60,45,30,.10);
+  --ink:#2e2a25; --muted:#837a6d; --line:#e8e1d4; --bg:#faf8f4; --card:#fff;
+  --accent:#b0512c; --accent-d:#8f3f1f; --sage:#7d8b6a;
+  --radius:18px; --shadow:0 18px 44px rgba(70,52,32,.13);
+  --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{overflow-x:hidden}
+img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer}
 a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 
 /* sample banner */
-.sample-band{background:#2f2a26;color:#f5efe4;font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.02em}
+.sample-band{background:#2e2a25;color:#f3ecdd;font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.03em}
 .sample-band b{color:#f0c979}
 
 /* header */
-header{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header-in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
-.logo{font-size:21px;font-weight:800;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
-.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.22em}
-nav.main{margin-left:auto;display:flex;gap:22px}
-nav.main a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink)}
+header{position:sticky;top:0;z-index:40;background:rgba(250,248,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px}
+.logo{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.18em;text-decoration:none;white-space:nowrap;cursor:pointer}
+.logo small{display:block;font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.3em;margin-top:1px}
+nav.main{margin-left:auto;display:flex;gap:26px}
+nav.main a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:.06em;cursor:pointer}
 nav.main a:hover{color:var(--accent)}
-.header-actions{display:flex;align-items:center;gap:10px;margin-left:8px}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:10px}
 .lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
 .lang-toggle button{border:0;background:transparent;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted)}
 .lang-toggle button.active{background:var(--ink);color:#fff}
-.cart-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.cart-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1;align-items:center;justify-content:center;flex:none}
+.mobile-nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,248,244,.98);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(70,52,32,.12);padding:10px 22px 16px;z-index:39}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:11px 2px;font-size:15px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line);cursor:pointer}
+.mobile-nav a:last-child{border-bottom:0}
 .cart-count{background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;padding:0 5px}
 
 /* hero */
-.hero{max-width:1120px;margin:22px auto 0;padding:0 18px}
-.hero-card{border-radius:22px;overflow:hidden;background:linear-gradient(120deg,#efe6d8 0%,#e6d7c3 46%,#d9c6ab 100%);display:grid;grid-template-columns:1.15fr .85fr;box-shadow:var(--shadow)}
-.hero-copy{padding:52px 44px}
-.hero-tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--accent-d);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:16px}
-.hero-copy h1{font-size:clamp(28px,4.4vw,44px);line-height:1.3;font-weight:800;letter-spacing:.02em}
-.hero-copy p{margin-top:14px;color:#5c5347;font-size:15px;max-width:30em}
-.hero-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 24px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:.15s}
+.hero{position:relative;min-height:min(82vh,660px);display:flex;align-items:center;overflow:hidden;background:#ece4d6}
+.hero img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,248,244,.94) 0%,rgba(250,248,244,.82) 34%,rgba(250,248,244,.25) 62%,rgba(250,248,244,0) 78%)}
+.hero-in{position:relative;z-index:2;width:100%}
+.hero-copy{max-width:520px;padding:64px 0}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--accent-d);font-size:11.5px;font-weight:700;letter-spacing:.14em;border-radius:999px;padding:5px 14px;margin-bottom:20px}
+.hero-copy h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,50px);line-height:1.42;font-weight:600;letter-spacing:.04em}
+.hero-copy p{margin-top:20px;color:#575046;font-size:15px;max-width:27em}
+.hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 28px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:.2s;letter-spacing:.04em;cursor:pointer;background:#fff;color:var(--ink)}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-d)}
-.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.9);border-color:#d8cfbf;color:var(--ink)}
 .btn-ghost:hover{border-color:var(--ink)}
-.hero-art{display:flex;align-items:flex-end;justify-content:center;padding:26px 10px 0}
-.hero-art svg{width:min(340px,90%);height:auto}
 
 /* trust strip */
-.trust{max-width:1120px;margin:18px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.trust div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:13px;display:flex;gap:10px;align-items:center}
-.trust b{font-size:13.5px}
-.trust span{color:var(--muted);font-size:12px;display:block}
+.trust{border-bottom:1px solid var(--line);background:#fff}
+.trust-in{max-width:1180px;margin:0 auto;padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust div.item{display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px}
+.trust svg{width:26px;height:26px;flex:none;stroke:var(--accent-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust b{font-size:13.5px;display:block;line-height:1.5}
+.trust span{color:var(--muted);font-size:12px;display:block;line-height:1.5}
 
 /* sections */
-.section{max-width:1120px;margin:0 auto;padding:52px 18px 8px}
-.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
-.section-head h2{font-size:24px;font-weight:800;letter-spacing:.03em}
-.section-head p{color:var(--muted);font-size:13.5px}
-.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;color:var(--muted)}
-.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.section{max-width:1180px;margin:0 auto;padding:88px 22px 6px}
+.sec-label{font-size:11.5px;font-weight:700;letter-spacing:.32em;color:var(--accent-d);text-transform:uppercase}
+.section-head{margin-bottom:10px}
+.section-head h2{font-family:var(--serif);font-size:29px;font-weight:600;letter-spacing:.05em;margin-top:6px}
+.section-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.more-link{display:inline-block;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--accent-d);cursor:pointer;text-decoration:none}
+.more-link:hover{text-decoration:underline}
+
+/* category tiles */
+.cat-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:0;padding:0;text-align:left;background:#ddd;width:100%}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(185deg,rgba(30,24,16,0) 46%,rgba(30,24,16,.58) 100%)}
+.tile-cap{position:absolute;left:20px;bottom:16px;z-index:2;color:#fff}
+.tile-cap b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.08em;display:block;line-height:1.4}
+.tile-cap span{font-size:12px;opacity:.92;letter-spacing:.06em}
 
 /* product grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
-.pcard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
-.pthumb{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative}
-.pthumb svg{width:44%;height:auto;opacity:.92}
-.badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 19px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px}
+.pcard{display:flex;flex-direction:column}
+.pthumb{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1;background:#efe9df;cursor:pointer}
+.pthumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.pcard:hover .pthumb img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:3px 11px}
 .badge.new{background:var(--sage)}
-.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.pcat{font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:700}
-.pname{font-size:15px;font-weight:700;line-height:1.5}
-.pdesc{font-size:12.5px;color:var(--muted);flex:1}
-.pprice{font-size:17px;font-weight:800;margin-top:6px}
+.pbody{padding:15px 2px 0;display:flex;flex-direction:column;gap:3px;flex:1}
+.pcat{font-size:10.5px;color:var(--muted);letter-spacing:.18em;font-weight:700}
+.pname{font-size:15px;font-weight:700;line-height:1.55;cursor:pointer}
+.pname:hover{color:var(--accent-d)}
+.pdesc{font-size:12.5px;color:var(--muted);flex:1;line-height:1.7}
+.pprice{font-size:16.5px;font-weight:800;margin-top:7px;letter-spacing:.02em}
 .pprice small{font-size:11px;color:var(--muted);font-weight:600}
-.padd{margin-top:10px;display:flex;gap:8px}
-.padd button{flex:1;border-radius:10px;padding:10px 8px;font-size:13px;font-weight:700;border:1px solid var(--ink);background:#fff}
-.padd button.add{background:var(--ink);color:#fff}
-.padd button:hover{opacity:.85}
+.padd{margin-top:11px;display:flex;gap:8px}
+.padd button{flex:1;border-radius:999px;padding:10px 6px;font-size:12.5px;font-weight:700;border:1px solid #cfc5b2;background:#fff;transition:.15s}
+.padd button.add{background:var(--ink);border-color:var(--ink);color:#fff}
+.padd button:hover{opacity:.82}
+
+/* shop toolbar */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.toolbar .search-box{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.toolbar .search-box input{border:0;outline:0;flex:1;font-size:14px;font-family:inherit;background:transparent}
+.toolbar select{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:700;font-family:inherit;color:var(--ink)}
+.result-count{font-size:13px;color:var(--muted);margin:10px 0 18px}
+.no-result{text-align:center;color:var(--muted);padding:52px 0;font-size:14.5px}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:30px}
+.story + .story{margin-top:64px}
+.story-img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow)}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-copy h3{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.04em;line-height:1.55;margin:8px 0 14px}
+.story-copy p{font-size:14.5px;color:#575046}
+.story.flip .story-img{order:2}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.gallery figure{border-radius:16px;overflow:hidden;aspect-ratio:1;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.social-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn-line{background:#06c755;color:#fff;border-color:transparent}
+.btn-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-color:transparent}
 
 /* info cards */
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.info-card h3{font-size:16px;margin-bottom:8px}
-.info-card p,.info-card li{font-size:13.5px;color:#5c5347}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.info-card h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:10px;letter-spacing:.04em}
+.info-card p,.info-card li{font-size:13.5px;color:#575046}
 .info-card ul{padding-left:1.2em}
 
-/* news + social */
-.news-list{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:18px}
-.news-item{display:flex;gap:16px;padding:15px 20px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+/* news */
+.news-list{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:26px}
+.news-item{display:flex;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
 .news-item:last-child{border-bottom:0}
 .news-item time{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.news-item .tag{font-size:11px;font-weight:700;background:#f1e9db;border-radius:5px;padding:1px 7px;white-space:nowrap}
-.social-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-.btn-line{background:#06c755;color:#fff}
-.btn-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.news-item span:last-child{min-width:0}
+.news-item .tag{font-size:11px;font-weight:700;background:#f1e9db;border-radius:5px;padding:1px 8px;white-space:nowrap}
+
+/* journal cards */
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.jcard{cursor:pointer;display:flex;flex-direction:column}
+.jcard .jimg{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:#efe9df}
+.jcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.jcard:hover img{transform:scale(1.05)}
+.jcard time{font-size:12px;color:var(--muted);margin-top:13px;letter-spacing:.06em}
+.jcard h3{font-family:var(--serif);font-size:17.5px;font-weight:600;line-height:1.6;margin-top:3px}
+.jcard p{font-size:13px;color:var(--muted);margin-top:5px}
+
+/* generic pages */
+.view{display:none}
+.view.active{display:block}
+.page{max-width:880px;margin:0 auto;padding:56px 22px 10px}
+.page.wide{max-width:1180px}
+.page-head{margin-bottom:30px}
+.page-head .sec-label{display:block}
+.page-head h2{font-family:var(--serif);font-size:31px;font-weight:600;letter-spacing:.05em;margin-top:8px}
+.page-head p{color:var(--muted);font-size:14px;margin-top:8px;max-width:40em}
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.crumb a{cursor:pointer;text-decoration:none}
+.crumb a:hover{color:var(--accent-d)}
+.prose{font-size:14.5px;color:#453f36}
+.prose p{margin:0 0 1.1em}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.6em 0 .6em;letter-spacing:.03em}
+.prose ul,.prose ol{padding-left:1.4em;margin-bottom:1.1em}
+.prose li{margin:.3em 0}
+.page-hero-img{border-radius:22px;overflow:hidden;aspect-ratio:21/9;margin-bottom:34px;box-shadow:var(--shadow)}
+.page-hero-img img{width:100%;height:100%;object-fit:cover}
+.sample-note-box{background:#fdf3e3;border:1px solid #ecd9ac;border-radius:12px;padding:14px 18px;font-size:13px;color:#7a5b12;margin:22px 0}
+
+/* tables */
+.spec-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.spec-table th,.spec-table td{padding:13px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec-table tr:last-child th,.spec-table tr:last-child td{border-bottom:0}
+.spec-table th{width:32%;background:#f7f2e9;font-weight:700;font-size:13px;color:#575046;white-space:nowrap}
+.legal-table th{width:30%}
+
+/* steps */
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 8px}
+.flow-step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.flow-step .num{font-family:var(--serif);font-size:24px;color:var(--accent-d);line-height:1}
+.flow-step h4{font-size:14.5px;margin:8px 0 5px}
+.flow-step p{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;text-align:left;padding:17px 20px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.faq-q .mark{font-size:18px;color:var(--accent-d);transition:.25s;flex:none}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 20px 18px;font-size:13.5px;color:#575046}
+.faq-item.open .faq-a{display:block}
+
+/* product detail */
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;margin-top:8px}
+.pd-main{border-radius:22px;overflow:hidden;aspect-ratio:1;background:#efe9df;box-shadow:var(--shadow)}
+.pd-main img{width:100%;height:100%;object-fit:cover}
+.pd-thumbs{display:flex;gap:10px;margin-top:12px}
+.pd-thumbs button{border:2px solid transparent;border-radius:14px;overflow:hidden;padding:0;width:92px;height:92px;background:#efe9df;cursor:pointer}
+.pd-thumbs button.active{border-color:var(--ink)}
+.pd-thumbs img{width:100%;height:100%;object-fit:cover}
+.pd-info .pcat{font-size:11px}
+.pd-info h2{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.5;margin:6px 0 10px}
+.pd-price{font-size:24px;font-weight:800}
+.pd-price small{font-size:12px;color:var(--muted);font-weight:600}
+.pd-desc{font-size:14.5px;color:#575046;margin-top:14px}
+.pd-info .spec-table{margin-top:22px}
+.qty-row{display:flex;align-items:center;gap:12px;margin-top:22px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.qty button{width:26px;height:26px;border:0;background:#fff;font-size:15px}
+.qty span{min-width:26px;text-align:center;font-size:13px;font-weight:700}
+.qty-row .qty button{width:34px;height:34px}
+.qty-row .qty span{min-width:36px}
+.pd-actions{display:flex;gap:10px;margin-top:18px}
+.pd-actions .checkout-btn{margin-top:0}
+.btn-outline{flex:1;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:14px;font-size:14.5px;font-weight:800}
+.btn-outline:hover{background:#f4efe5}
+
+/* article */
+.article-body{max-width:720px;margin:0 auto}
+.article-body p{font-size:15px;color:#453f36;margin:0 0 1.3em;line-height:2}
+.article-body h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:1.8em 0 .7em}
+.article-meta{color:var(--muted);font-size:12.5px;letter-spacing:.08em;margin-top:8px}
+
+/* forms */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.form-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.form-card input[type=text],.form-card input[type=email],.form-card select,.form-card textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fff}
+.form-card textarea{min-height:130px;resize:vertical}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;display:flex;gap:8px;align-items:center;margin:0;cursor:pointer}
+.demo-note{background:#fdf3e3;border:1px solid #ecd9ac;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#7a5b12;margin-top:16px}
+.sent-box{text-align:center;padding:30px 10px}
+.sent-box .big{font-size:46px;margin-bottom:6px}
+.sent-box h3{font-size:19px;margin-bottom:8px}
+.sent-box p{color:#575046;font-size:14px}
 
 /* footer */
-footer{margin-top:64px;background:#2f2a26;color:#cfc6b8}
-.footer-in{max-width:1120px;margin:0 auto;padding:38px 18px;font-size:13px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}
-footer h4{color:#fff;font-size:14px;margin-bottom:10px}
-footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
-.copyright{border-top:1px solid #4a443c;text-align:center;padding:16px;font-size:12px;color:#9a917f}
+footer{margin-top:96px;background:#2e2a25;color:#cfc6b8}
+.footer-in{max-width:1180px;margin:0 auto;padding:52px 22px 34px;font-size:13px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:32px}
+footer h4{color:#fff;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.08em;margin-bottom:13px}
+footer a{color:#cfc6b8;text-decoration:none;display:block;margin:6px 0;cursor:pointer}
+footer a:hover{color:#fff}
+footer .flogo{font-family:var(--serif);font-size:22px;color:#fff;letter-spacing:.18em;margin-bottom:10px}
+footer p{line-height:1.9}
+.pay-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pay-badges span{border:1px solid #5a5348;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700;color:#e8e1d2;letter-spacing:.04em}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.footer-social a{display:inline-flex;margin:0;border:1px solid #5a5348;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700}
+.copyright{border-top:1px solid #4a443c;text-align:center;padding:18px;font-size:12px;color:#9a917f}
 
-/* drawer / modal */
+/* drawer */
 .overlay{position:fixed;inset:0;background:rgba(40,32,24,.45);opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .overlay.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:#fff;z-index:70;transform:translateX(102%);transition:.25s;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.18)}
@@ -120,86 +274,89 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
 .drawer-head h3{font-size:17px}
 .icon-btn{border:0;background:#f3eee5;width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1}
 .drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
-.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-thumb{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.cart-thumb svg{width:60%}
-.ci-name{font-size:13.5px;font-weight:700;line-height:1.45}
+.cart-item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-thumb{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#efe9df;cursor:pointer}
+.ci-name{font-size:13.5px;font-weight:700;line-height:1.45;cursor:pointer}
 .ci-price{font-size:12.5px;color:var(--muted)}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
-.qty button{width:26px;height:26px;border:0;background:#fff;font-size:15px}
-.qty span{min-width:26px;text-align:center;font-size:13px;font-weight:700}
 .ci-right{text-align:right}
 .ci-sub{font-weight:800;font-size:14px}
 .ci-del{border:0;background:none;color:var(--muted);font-size:12px;margin-top:6px;text-decoration:underline}
 .empty-cart{text-align:center;color:var(--muted);padding:38px 0;font-size:14px}
 .drawer-foot{border-top:1px solid var(--line);padding:16px 20px;background:#fff}
-.sum-row{display:flex;justify-content:space-between;font-size:13.5px;margin:3px 0;color:#5c5347}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;margin:3px 0;color:#575046}
 .sum-row.total{font-size:17px;font-weight:800;color:var(--ink);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 .ship-note{font-size:12px;color:var(--muted);margin-top:6px}
-.checkout-btn{width:100%;margin-top:14px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:800}
+.checkout-btn{flex:1;width:100%;margin-top:14px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px;font-size:15px;font-weight:800;letter-spacing:.04em}
 .checkout-btn:hover{background:var(--accent-d)}
 .checkout-btn:disabled{background:#cbbfa9;cursor:not-allowed}
 
-/* modal */
-.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{background:#fff;border-radius:20px;max-width:680px;width:100%;max-height:90dvh;overflow-y:auto;position:relative;z-index:2}
-.modal-grid{display:grid;grid-template-columns:1fr 1fr}
-.modal-art{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.modal-art svg{width:52%}
-.modal-copy{padding:28px 26px}
-.modal-copy h3{font-size:20px;line-height:1.45;margin:4px 0 8px}
-.modal-copy .pdesc{font-size:13.5px}
-.modal-close{position:absolute;top:12px;right:12px;z-index:3}
-.spec{font-size:12.5px;color:var(--muted);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-.qty-row{display:flex;align-items:center;gap:12px;margin-top:16px}
-.qty-row .qty button{width:32px;height:32px}
-.qty-row .qty span{min-width:34px}
-
-/* checkout view */
-.view{display:none}
-.view.active{display:block}
-.checkout-wrap{max-width:760px;margin:26px auto;padding:0 18px 30px}
-.checkout-wrap h2{font-size:22px;margin-bottom:4px}
-.steps{display:flex;gap:8px;margin:16px 0 22px;font-size:12.5px;font-weight:700}
+/* checkout */
+.checkout-wrap{max-width:760px;margin:30px auto;padding:0 18px 30px}
+.checkout-wrap h2{font-family:var(--serif);font-size:23px;font-weight:600;margin-bottom:4px}
+.steps{display:flex;gap:8px;margin:16px 0 22px;font-size:12.5px;font-weight:700;flex-wrap:wrap}
 .steps span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)}
 .steps span.now{background:var(--ink);color:#fff;border-color:var(--ink)}
-.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.form-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-.form-card input[type=text],.form-card input[type=email],.form-card select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fff}
-.radio-row{display:flex;gap:10px;flex-wrap:wrap}
-.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;display:flex;gap:8px;align-items:center;margin:0;cursor:pointer}
-.demo-note{background:#fdf3e3;border:1px solid #ecd9ac;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#7a5b12;margin-top:16px}
 .confirm-table{width:100%;border-collapse:collapse;font-size:14px}
 .confirm-table td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .confirm-table td:first-child{color:var(--muted);width:34%;font-size:13px}
 .complete-box{text-align:center;padding:36px 10px}
 .complete-box .big{font-size:52px;margin-bottom:8px}
 .complete-box h3{font-size:20px;margin-bottom:8px}
-.complete-box p{color:#5c5347;font-size:14px}
+.complete-box p{color:#575046;font-size:14px}
 .order-no{display:inline-block;background:#f3eee5;border-radius:10px;padding:8px 18px;font-weight:800;margin:14px 0;letter-spacing:.06em}
-.back-link{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:700;color:var(--accent-d)}
+.back-link{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:700;color:var(--accent-d);cursor:pointer;text-decoration:none}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;font-size:13.5px;font-weight:700;z-index:90;transition:.25s;opacity:0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;font-size:13.5px;font-weight:700;z-index:90;transition:.25s;opacity:0;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
-@media (max-width:900px){
+@media (max-width:980px){
   .grid{grid-template-columns:repeat(3,1fr)}
-  .hero-card{grid-template-columns:1fr}
-  .hero-art{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .journal-grid{grid-template-columns:1fr 1fr}
+  .flow-steps{grid-template-columns:1fr 1fr}
+  .story{gap:28px}
+  .footer-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .cat-tiles{grid-template-columns:1fr;gap:12px}
+  .tile{aspect-ratio:16/9}
+  .trust-in{grid-template-columns:1fr;gap:10px}
+  .trust div.item{justify-content:flex-start}
   .info-grid{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr}
+  .story.flip .story-img{order:0}
+  .pd-grid{grid-template-columns:1fr;gap:26px}
+  .journal-grid{grid-template-columns:1fr}
   .footer-in{grid-template-columns:1fr}
+  .section{padding-top:56px}
+  .page{padding-top:38px}
+  .hero{min-height:74vh}
+  .hero::after{background:linear-gradient(180deg,rgba(250,248,244,.93) 0%,rgba(250,248,244,.78) 55%,rgba(250,248,244,.35) 100%)}
+  .hero-copy{padding:44px 0}
+  .spec-table th{white-space:normal;width:38%}
+}
+@media (max-width:860px){
+  nav.main{display:none}
+  .menu-btn{display:inline-flex}
+  .header-actions{margin-left:auto}
 }
 @media (max-width:640px){
-  nav.main{display:none}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .trust{grid-template-columns:1fr}
-  .hero-copy{padding:34px 24px}
-  .modal-grid{grid-template-columns:1fr}
-  .modal-art{aspect-ratio:16/10}
-  .logo{font-size:18px}
-  .section{padding-top:38px}
+  .header-in{padding:10px 14px;gap:8px}
+  .logo{font-size:17px;letter-spacing:.1em}
+  .logo small{font-size:7.5px;letter-spacing:.16em}
+  .header-actions{gap:7px;margin-left:auto}
+  .lang-toggle button{padding:5px 9px;font-size:11px}
+  .cart-btn{padding:8px 10px;font-size:14px;gap:4px}
+  .cart-btn .cart-label{display:none}
+  .menu-btn{width:36px;height:36px}
+  .section{padding-left:16px;padding-right:16px}
+  .page{padding-left:16px;padding-right:16px}
+  .wrap{padding:0 16px}
+  .hero-copy h1{font-size:29px}
+  .pd-actions{flex-direction:column}
+  .flow-steps{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -209,113 +366,445 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
 
 <header>
   <div class="header-in">
-    <a class="logo" href="#" onclick="goHome(event)">つむぎ堂<small>TSUMUGIDO — DAILY GOODS</small></a>
+    <a class="logo" onclick="showHome()">つむぎ堂<small>TSUMUGIDO — DAILY GOODS</small></a>
     <nav class="main">
-      <a href="#products" data-i18n="nav1">商品一覧</a>
-      <a href="#guide" data-i18n="nav2">配送・お支払い</a>
-      <a href="#news" data-i18n="nav3">お知らせ</a>
+      <a onclick="showShop('all')" data-i18n="nav1">商品一覧</a>
+      <a onclick="showPage('brand')" data-i18n="navBrand">私たちについて</a>
+      <a onclick="showPage('journal')" data-i18n="navJournal">ジャーナル</a>
+      <a onclick="showPage('guide')" data-i18n="nav2">ご利用ガイド</a>
+      <a onclick="showPage('news')" data-i18n="nav3">お知らせ</a>
     </nav>
     <div class="header-actions">
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="lang-ja" class="active" onclick="setLang('ja')">JP</button>
         <button id="lang-en" onclick="setLang('en')">EN</button>
       </div>
-      <button class="cart-btn" onclick="openCart()">🛒 <span data-i18n="cart">カート</span> <span class="cart-count" id="cartCount">0</span></button>
+      <button class="cart-btn" onclick="openCart()" aria-label="cart">🛒 <span class="cart-label" data-i18n="cart">カート</span> <span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="menu">☰</button>
     </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a onclick="showShop('all')" data-i18n="nav1">商品一覧</a>
+    <a onclick="showPage('brand')" data-i18n="navBrand">私たちについて</a>
+    <a onclick="showPage('journal')" data-i18n="navJournal">ジャーナル</a>
+    <a onclick="showPage('guide')" data-i18n="nav2">ご利用ガイド</a>
+    <a onclick="showPage('faq')" data-i18n="faqTitle">よくある質問</a>
+    <a onclick="showPage('news')" data-i18n="nav3">お知らせ</a>
+    <a onclick="showPage('contact')" data-i18n="contactTitle">お問い合わせ</a>
   </div>
 </header>
 
-<main id="homeView" class="view active">
-  <!-- hero -->
+<!-- ================= HOME ================= -->
+<main id="view-home" class="view active">
   <div class="hero">
-    <div class="hero-card">
+    <img class="hero-bg" src="assets/hero.jpg" alt="つむぎ堂の店内">
+    <div class="hero-in wrap">
       <div class="hero-copy">
         <span class="hero-tag" data-i18n="heroTag">2026 Winter Collection</span>
         <h1 data-i18n="heroTitle">毎日に、ちょうどいい<br>心地よさを。</h1>
-        <p data-i18n="heroText">つむぎ堂は、台所・リビング・水まわりの「長く使える定番」を集めた小さな雑貨店です。国内の作り手と選んだ道具を、送料込みの分かりやすい価格でお届けします。</p>
+        <p data-i18n="heroText">つむぎ堂は、台所・リビング・水まわりの「長く使える定番」を集めた小さな雑貨店です。国内の作り手と選んだ道具を、税込の分かりやすい価格でお届けします。</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#products" data-i18n="heroCta1">商品を見る</a>
-          <a class="btn btn-ghost" href="#guide" data-i18n="heroCta2">配送・お支払いについて</a>
+          <a class="btn btn-primary" onclick="showShop('all')" data-i18n="heroCta1">商品を見る</a>
+          <a class="btn btn-ghost" onclick="showPage('guide')" data-i18n="heroCta2">配送・お支払いについて</a>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 300 240" fill="none"><ellipse cx="150" cy="215" rx="120" ry="14" fill="#c8b28d" opacity=".55"/><path d="M95 70h110l-8 110a14 14 0 0 1-14 12H117a14 14 0 0 1-14-12L95 70Z" fill="#fffdf8"/><path d="M95 70h110l-2 26H97L95 70Z" fill="#b4552d"/><rect x="128" y="118" width="44" height="34" rx="6" fill="#7d8b6a"/><path d="M197 92c22-4 34 8 32 24-2 15-16 24-36 22" stroke="#8a6f4d" stroke-width="9" stroke-linecap="round"/><path d="M60 40c10-14 30-16 40-4M205 30c8-10 24-12 32-3" stroke="#c99a3c" stroke-width="7" stroke-linecap="round"/></svg>
       </div>
     </div>
   </div>
 
   <div class="trust">
-    <div>🚚 <div><b data-i18n="trust1t">8,000円以上で送料無料</b><span data-i18n="trust1s">全国一律770円／最短翌日発送</span></div></div>
-    <div>↩️ <div><b data-i18n="trust2t">30日間 返品OK</b><span data-i18n="trust2s">未使用品は到着後30日まで対応</span></div></div>
-    <div>🔒 <div><b data-i18n="trust3t">安心の決済</b><span data-i18n="trust3s">カード／コンビニ／銀行振込に対応</span></div></div>
+    <div class="trust-in">
+      <div class="item"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><b data-i18n="trust1t">8,000円以上で送料無料</b><span data-i18n="trust1s">全国一律770円／最短翌日発送</span></div></div>
+      <div class="item"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 3v5h-5M4 21v-5h5"/></svg><div><b data-i18n="trust2t">30日間 返品OK</b><span data-i18n="trust2s">未使用品は到着後30日まで対応</span></div></div>
+      <div class="item"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b data-i18n="trust3t">安心の決済</b><span data-i18n="trust3s">カード／コンビニ／銀行振込に対応</span></div></div>
+    </div>
   </div>
 
-  <!-- products -->
-  <section class="section" id="products">
+  <section class="section">
     <div class="section-head">
+      <span class="sec-label">Category</span>
+      <h2 data-i18n="catTitle">カテゴリから探す</h2>
+    </div>
+    <div class="cat-tiles">
+      <button class="tile" onclick="showShop('kitchen')"><img src="assets/cat-kitchen.jpg" alt="キッチン"><span class="tile-cap"><b data-i18n="tileKitchen">キッチン</b><span data-i18n="tileKitchenSub">器と台所の道具</span></span></button>
+      <button class="tile" onclick="showShop('living')"><img src="assets/cat-living.jpg" alt="リビング"><span class="tile-cap"><b data-i18n="tileLiving">リビング</b><span data-i18n="tileLivingSub">くつろぎのしつらえ</span></span></button>
+      <button class="tile" onclick="showShop('bath')"><img src="assets/cat-bath.jpg" alt="バス・ケア"><span class="tile-cap"><b data-i18n="tileBath">バス・ケア</b><span data-i18n="tileBathSub">水まわりのケア用品</span></span></button>
+    </div>
+  </section>
+
+  <section class="section" id="homeProducts">
+    <div class="section-head">
+      <span class="sec-label">Products</span>
       <h2 data-i18n="prodTitle">商品一覧</h2>
       <p data-i18n="prodSub">全12点・表示価格はすべて税込です</p>
     </div>
-    <div class="cat-chips" id="catChips"></div>
-    <div class="grid" id="productGrid"></div>
+    <div class="cat-chips" id="homeChips"></div>
+    <div class="grid" id="homeGrid"></div>
+    <a class="more-link" onclick="showShop('all')"><span data-i18n="allProducts">すべての商品を見る</span> →</a>
   </section>
 
-  <!-- guide -->
-  <section class="section" id="guide">
+  <section class="section">
     <div class="section-head">
-      <h2 data-i18n="guideTitle">配送・お支払い・返品</h2>
-      <p data-i18n="guideSub">ご注文の前にご確認ください</p>
+      <span class="sec-label">Our Story</span>
+      <h2 data-i18n="storyTitle">つむぎ堂のこと</h2>
     </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3 data-i18n="g1t">🚚 配送について</h3>
-        <ul>
-          <li data-i18n="g1a">全国一律 770円（税込）</li>
-          <li data-i18n="g1b">お買い上げ合計 8,000円以上で送料無料</li>
-          <li data-i18n="g1c">14時までのご注文は当日発送（土日祝を除く）</li>
-          <li data-i18n="g1d">配送業者：ヤマト運輸／日時指定可</li>
-        </ul>
+    <div class="story">
+      <div class="story-img"><img src="assets/story-hands.jpg" alt="陶器を仕上げる職人の手元"></div>
+      <div class="story-copy">
+        <span class="sec-label">Craft</span>
+        <h3 data-i18n="story1h">作り手の手から、<br>毎日の食卓へ。</h3>
+        <p data-i18n="story1p">つむぎ堂の器や道具は、国内の小さな工房で一つひとつ作られています。機械の均一さではなく、手の跡が残る素朴な表情こそが、毎日使う道具の心地よさだと考えています。仕入れの際は必ず工房を訪ね、作り手と話し、自分の手で確かめたものだけを並べます。</p>
+        <a class="more-link" onclick="showPage('brand')"><span data-i18n="brandMore">私たちについて詳しく</span> →</a>
       </div>
-      <div class="info-card">
-        <h3 data-i18n="g2t">💳 お支払いについて</h3>
-        <ul>
-          <li data-i18n="g2a">クレジットカード（VISA／Mastercard／JCB／AMEX）</li>
-          <li data-i18n="g2b">コンビニ払い（前払い・手数料無料）</li>
-          <li data-i18n="g2c">銀行振込（前払い・振込手数料はお客様負担）</li>
-          <li data-i18n="g2d">表示価格はすべて税込です</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h3 data-i18n="g3t">↩️ 返品・交換について</h3>
-        <ul>
-          <li data-i18n="g3a">未使用品は到着後30日以内に限り返品可</li>
-          <li data-i18n="g3b">不良品は到着後7日以内にご連絡ください（送料当店負担で交換）</li>
-          <li data-i18n="g3c">食品・セール品は返品対象外です</li>
-        </ul>
+    </div>
+    <div class="story flip">
+      <div class="story-img"><img src="assets/story-window.jpg" alt="窓辺の光と雑貨のある暮らし"></div>
+      <div class="story-copy">
+        <span class="sec-label">Daily Life</span>
+        <h3 data-i18n="story2h">道具は、暮らしの<br>いちばん近くにある。</h3>
+        <p data-i18n="story2p">朝のお茶、夕方の食卓、眠る前のひととき。暮らしの何気ない場面に寄り添う道具は、丈夫で、手入れがしやすく、長く愛せることがいちばんです。つむぎ堂は「買い替え」ではなく「使い続ける」ための道具を、素材と作りの理由とともにお届けします。</p>
       </div>
     </div>
   </section>
 
-  <!-- news -->
-  <section class="section" id="news">
+  <section class="section">
     <div class="section-head">
-      <h2 data-i18n="newsTitle">お知らせ・ブログ</h2>
-      <p data-i18n="newsSub">入荷情報と、道具の使い方のコラム</p>
+      <span class="sec-label">Journal</span>
+      <h2 data-i18n="journalTitle">ジャーナル</h2>
+      <p data-i18n="journalSub">道具の選び方と、手入れの読みもの</p>
     </div>
-    <div class="news-list">
-      <div class="news-item"><time>2026.12.01</time><span class="tag" data-i18n="tagStock">入荷</span><span data-i18n="n1">冬の新作「ひのきのアロマキャンドル」が入荷しました</span></div>
-      <div class="news-item"><time>2026.11.24</time><span class="tag" data-i18n="tagColumn">コラム</span><span data-i18n="n2">長く使うための、リネンクロスの洗い方と乾かし方</span></div>
-      <div class="news-item"><time>2026.11.15</time><span class="tag" data-i18n="tagInfo">お知らせ</span><span data-i18n="n3">年末年始の発送スケジュールについて</span></div>
+    <div class="journal-grid" id="homeJournal"></div>
+    <a class="more-link" onclick="showPage('journal')"><span data-i18n="journalMore">ジャーナル一覧へ</span> →</a>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="sec-label">Gallery</span>
+      <h2 data-i18n="galleryTitle">日々の風景</h2>
+      <p data-i18n="gallerySub">Instagramで日々のしつらえを発信しています</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/gallery-table.jpg" alt="食卓のシーン"><figcaption data-i18n="gal1">今日の食卓</figcaption></figure>
+      <figure><img src="assets/gallery-coffee.jpg" alt="コーヒータイム"><figcaption data-i18n="gal2">午後のコーヒー</figcaption></figure>
+      <figure><img src="assets/gallery-entry.jpg" alt="玄関の小物"><figcaption data-i18n="gal3">玄関のしつらえ</figcaption></figure>
+      <figure><img src="assets/gallery-bedside.jpg" alt="ベッドサイド"><figcaption data-i18n="gal4">眠る前の灯り</figcaption></figure>
     </div>
     <div class="social-row">
-      <a class="btn btn-line" href="#" onclick="return demoLink(event)">💬 <span data-i18n="lineBtn">公式LINEで相談する</span></a>
-      <a class="btn btn-insta" href="#" onclick="return demoLink(event)">📷 <span data-i18n="instaBtn">Instagramで新作をチェック</span></a>
+      <a class="btn btn-line" onclick="return demoLink(event)">💬 <span data-i18n="lineBtn">公式LINEで相談する</span></a>
+      <a class="btn btn-insta" onclick="return demoLink(event)">📷 <span data-i18n="instaBtn">Instagramで新作をチェック</span></a>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="sec-label">News</span>
+      <h2 data-i18n="newsTitle">お知らせ</h2>
+      <p data-i18n="newsSub">入荷情報と店舗からのご案内</p>
+    </div>
+    <div class="news-list" id="homeNews"></div>
+    <a class="more-link" onclick="showPage('news')"><span data-i18n="newsMore">お知らせ一覧へ</span> →</a>
   </section>
 </main>
 
-<!-- checkout view -->
-<main id="checkoutView" class="view">
+<!-- ================= SHOP ================= -->
+<main id="view-shop" class="view">
+  <div class="page wide">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="nav1">商品一覧</span></div>
+    <div class="page-head">
+      <span class="sec-label">Products</span>
+      <h2 data-i18n="prodTitle">商品一覧</h2>
+      <p data-i18n="shopIntro">カテゴリで絞り込み、キーワード検索と並び替えができます。表示価格はすべて税込です。</p>
+    </div>
+    <div class="cat-chips" id="shopChips" style="margin-top:0"></div>
+    <div class="toolbar">
+      <label class="search-box">🔍 <input type="text" id="shopSearch" data-i18n-ph="searchPh" placeholder="商品名で検索" oninput="onSearchInput()"></label>
+      <select id="shopSort" onchange="onSortChange()" aria-label="sort">
+        <option value="recommend" data-i18n="sortRecommend">おすすめ順</option>
+        <option value="priceAsc" data-i18n="sortPriceAsc">価格の安い順</option>
+        <option value="priceDesc" data-i18n="sortPriceDesc">価格の高い順</option>
+        <option value="nameAsc" data-i18n="sortName">名前順</option>
+      </select>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+    <div class="grid" id="shopGrid"></div>
+    <div class="no-result" id="noResult" style="display:none" data-i18n="noResult">条件に合う商品が見つかりませんでした。</div>
+  </div>
+</main>
+
+<!-- ================= PRODUCT DETAIL ================= -->
+<main id="view-product" class="view">
+  <div class="page wide">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <a onclick="showShop('all')" data-i18n="nav1">商品一覧</a> ／ <span id="pdCrumbCat"></span> ／ <span id="pdCrumbName"></span></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-main"><img id="pdMainImg" src="" alt=""></div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+      <div class="pd-info">
+        <span class="pcat" id="pdCat"></span>
+        <h2 id="pdName"></h2>
+        <div class="pd-price"><span id="pdPrice"></span> <small data-i18n="taxIncl">税込</small></div>
+        <p class="pd-desc" id="pdDesc"></p>
+        <table class="spec-table">
+          <tr><th data-i18n="specMaterial">素材</th><td id="pdMaterial"></td></tr>
+          <tr><th data-i18n="specSize">サイズ・容量</th><td id="pdSize"></td></tr>
+          <tr><th data-i18n="specCare">お手入れ方法</th><td id="pdCare"></td></tr>
+          <tr><th data-i18n="specDelivery">配送目安</th><td id="pdDelivery"></td></tr>
+        </table>
+        <div class="qty-row">
+          <span style="font-size:13px;font-weight:700" data-i18n="qty">数量</span>
+          <span class="qty"><button onclick="chgPdQty(-1)">−</button><span id="pdQty">1</span><button onclick="chgPdQty(1)">＋</button></span>
+        </div>
+        <div class="pd-actions">
+          <button class="checkout-btn" id="pdAddBtn" onclick="addFromDetail()" data-i18n="add">カートに入れる</button>
+          <button class="btn-outline" onclick="addFromDetail(true)" data-i18n="buyNow">今すぐ購入</button>
+        </div>
+        <div class="demo-note" data-i18n="demoNote">※ デモサイトのため、このフォームから実際の注文・決済は行われません。入力内容が外部に送信されることもありません。</div>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:64px">
+      <span class="sec-label">Related</span>
+      <h2 style="font-size:23px" data-i18n="relatedTitle">関連商品</h2>
+    </div>
+    <div class="grid" id="relatedGrid" style="margin-top:22px"></div>
+  </div>
+</main>
+
+<!-- ================= BRAND ================= -->
+<main id="view-brand" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="navBrand">私たちについて</span></div>
+    <div class="page-head">
+      <span class="sec-label">About Us</span>
+      <h2 data-i18n="brandTitle">私たちについて</h2>
+      <p data-i18n="brandIntro">つむぎ堂は、毎日の暮らしに寄り添う道具を集めた、小さな雑貨のオンラインストアです。</p>
+    </div>
+    <div class="page-hero-img"><img src="assets/story-window.jpg" alt="窓辺の暮らし"></div>
+    <div class="prose">
+      <h3 data-i18n="brandPhilosophyH">理念 — 「長く使える定番」を届ける</h3>
+      <p data-i18n="brandPhilosophy1">私たちが扱うのは、流行を追う道具ではありません。十年後も同じように使える形、飽きのこない色、手に馴染む重さ。台所・リビング・水まわりの「定番」を、作り手と一緒に選び抜いています。</p>
+      <p data-i18n="brandPhilosophy2">道具は使ってこそ育ちます。ガラスは光を受けて表情を変え、真鍮は少しずつ深い色へ、リネンは洗うほどに柔らかく。その変化まで含めて楽しめる素材だけを扱うことが、私たちの約束です。</p>
+      <h3 data-i18n="brandMaterialH">素材へのこだわり</h3>
+      <ul>
+        <li data-i18n="brandMaterial1">天然素材を基本とし、素材の出所が分かるものを選びます</li>
+        <li data-i18n="brandMaterial2">口に触れるもの、手に触れるものは、仕上げの安全性を確認します</li>
+        <li data-i18n="brandMaterial3">手入れしながら長く使えることを、選定の条件にしています</li>
+      </ul>
+      <h3 data-i18n="brandCraftH">作り手とともに</h3>
+      <p data-i18n="brandCraft1">仕入れの際は工房を訪ね、作る工程を見せてもらい、作り手の考えを聞きます。量は少なくても、一つひとつの背景が分かる道具だけを並べる。小さな店だからこそできる選び方を大切にしています。</p>
+    </div>
+    <div class="story" style="margin-top:36px">
+      <div class="story-img"><img src="assets/story-hands.jpg" alt="職人の手元"></div>
+      <div class="story-copy">
+        <span class="sec-label">Craftsmen</span>
+        <h3 data-i18n="brandCraft2h">手の跡が残る、<br>という価値。</h3>
+        <p data-i18n="brandCraft2p">ろくろの回転、吹きガラスの息づかい、布を織る音。道具が生まれる場所には、いつも人の手の動きがあります。その手の跡は「個体差」ではなく、その道具だけの表情です。写真と文章で、作り手の仕事をできる限りお伝えします。</p>
+      </div>
+    </div>
+    <h3 style="font-family:var(--serif);font-size:20px;font-weight:600;margin:44px 0 14px" data-i18n="shopInfoH">店舗情報</h3>
+    <table class="spec-table">
+      <tr><th data-i18n="shopInfoName">店舗名</th><td data-i18n="shopInfoNameV">つむぎ堂 南青山店（架空の店舗）</td></tr>
+      <tr><th data-i18n="shopInfoAddr">所在地</th><td data-i18n="shopInfoAddrV">東京都港区南青山0-0-0（サンプル表記）</td></tr>
+      <tr><th data-i18n="shopInfoHours">営業時間</th><td data-i18n="shopInfoHoursV">10:00–18:00（水曜定休）</td></tr>
+      <tr><th data-i18n="shopInfoMail">お問い合わせ</th><td>support@example.jp（平日10:00–17:00）</td></tr>
+    </table>
+    <div class="sample-note-box" data-i18n="sampleNoteShop">※ 店舗情報は制作サンプル用の架空の内容です。実在の店舗・住所ではありません。</div>
+  </div>
+</main>
+
+<!-- ================= GUIDE ================= -->
+<main id="view-guide" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="nav2">ご利用ガイド</span></div>
+    <div class="page-head">
+      <span class="sec-label">Guide</span>
+      <h2 data-i18n="guideTitle">ご利用ガイド</h2>
+      <p data-i18n="guideIntro">ご注文の流れから、配送・返品まで。初めての方も安心してご利用いただけるようまとめました。</p>
+    </div>
+
+    <div class="prose"><h3 data-i18n="flowH">ご注文の流れ</h3></div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="num">01</div><h4 data-i18n="flow1h">商品を選ぶ</h4><p data-i18n="flow1p">カテゴリや検索から商品を探し、カートに入れます。</p></div>
+      <div class="flow-step"><div class="num">02</div><h4 data-i18n="flow2h">情報入力</h4><p data-i18n="flow2p">お名前・お届け先・お支払い方法を入力します。</p></div>
+      <div class="flow-step"><div class="num">03</div><h4 data-i18n="flow3h">内容確認・注文確定</h4><p data-i18n="flow3p">注文内容を確認し、確定すると注文番号が発行されます。</p></div>
+      <div class="flow-step"><div class="num">04</div><h4 data-i18n="flow4h">発送・お届け</h4><p data-i18n="flow4p">通常2〜3営業日で発送。配送会社の追跡番号をメールでお知らせします。</p></div>
+    </div>
+
+    <div class="prose">
+      <h3 data-i18n="g2t">お支払いについて</h3>
+      <ul>
+        <li data-i18n="g2a">クレジットカード（VISA／Mastercard／JCB／AMEX）</li>
+        <li data-i18n="g2b">コンビニ払い（前払い・手数料無料）</li>
+        <li data-i18n="g2c">銀行振込（前払い・振込手数料はお客様負担）</li>
+        <li data-i18n="g2d">表示価格はすべて税込です</li>
+      </ul>
+      <p data-i18n="payNote">コンビニ払い・銀行振込は、ご入金の確認後に発送手配に入ります。ご注文から7日以内にご入金がない場合、注文は自動的にキャンセルとなります。</p>
+      <h3 data-i18n="g1t">配送と送料</h3>
+      <ul>
+        <li data-i18n="g1a">全国一律 770円（税込）</li>
+        <li data-i18n="g1b">お買い上げ合計 8,000円以上で送料無料</li>
+        <li data-i18n="g1c">14時までのご注文は当日発送（土日祝を除く）</li>
+        <li data-i18n="g1d">配送業者：ヤマト運輸／日時指定可</li>
+      </ul>
+      <p data-i18n="shipNote2">沖縄・離島など一部地域は、追加送料をいただく場合があります。その場合は注文確認メールでご案内します。配送日時の指定は、ご注文から3日目以降の日付で承ります。</p>
+      <h3 data-i18n="g3t">返品・交換について</h3>
+      <ul>
+        <li data-i18n="g3a">未使用品は到着後30日以内に限り返品可</li>
+        <li data-i18n="g3b">不良品は到着後7日以内にご連絡ください（送料当店負担で交換）</li>
+        <li data-i18n="g3c">食品・セール品は返品対象外です</li>
+      </ul>
+      <p data-i18n="returnNote">返品をご希望の場合は、まずお問い合わせページまたはメールでご連絡ください。返送先をご案内します。お客様都合の返品の場合、返送料はお客様のご負担となります。返金は商品到着確認後、5営業日以内にご注文時のお支払い方法へ行います。</p>
+      <h3 data-i18n="giftH">ギフト包装について</h3>
+      <p data-i18n="giftP">ご注文手続きの備考欄で「ギフト包装希望」とお知らせいただければ、簡易包装（無料）でお包みします。メッセージカードの同梱も可能です。納品書には金額を記載しない形で発行できます。</p>
+    </div>
+    <a class="more-link" onclick="showPage('faq')"><span data-i18n="faqMore">よくある質問を見る</span> →</a>
+  </div>
+</main>
+
+<!-- ================= FAQ ================= -->
+<main id="view-faq" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="faqTitle">よくある質問</span></div>
+    <div class="page-head">
+      <span class="sec-label">FAQ</span>
+      <h2 data-i18n="faqTitle">よくある質問</h2>
+      <p data-i18n="faqIntro">お問い合わせの前に、こちらもご確認ください。解決しない場合はお問い合わせページからご連絡ください。</p>
+    </div>
+    <div id="faqList"></div>
+    <a class="more-link" onclick="showPage('contact')"><span data-i18n="contactMore">お問い合わせページへ</span> →</a>
+  </div>
+</main>
+
+<!-- ================= LEGAL ================= -->
+<main id="view-legal" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="legalTitle">特定商取引法に基づく表記</span></div>
+    <div class="page-head">
+      <span class="sec-label">Legal</span>
+      <h2 data-i18n="legalTitle">特定商取引法に基づく表記</h2>
+    </div>
+    <div class="sample-note-box" data-i18n="sampleNoteLegal">※ このページは制作サンプル用の架空の事業者情報です。実在の事業者ではありません。</div>
+    <table class="spec-table legal-table">
+      <tr><th data-i18n="legalSeller">販売業者</th><td data-i18n="legalSellerV">つむぎ堂（架空の事業者）</td></tr>
+      <tr><th data-i18n="legalManager">運営責任者</th><td data-i18n="legalManagerV">山田 花子（架空の人物）</td></tr>
+      <tr><th data-i18n="legalAddr">所在地</th><td data-i18n="legalAddrV">東京都港区南青山0-0-0（サンプル表記）</td></tr>
+      <tr><th data-i18n="legalMail">メールアドレス</th><td>support@example.jp</td></tr>
+      <tr><th data-i18n="legalHours">受付時間</th><td data-i18n="legalHoursV">平日10:00–17:00（土日祝・年末年始を除く）</td></tr>
+      <tr><th data-i18n="legalPrice">販売価格</th><td data-i18n="legalPriceV">各商品ページに税込価格で表示しています</td></tr>
+      <tr><th data-i18n="legalExtra">商品代金以外の必要料金</th><td data-i18n="legalExtraV">送料770円（税込・8,000円以上のご注文で無料）。銀行振込の場合は振込手数料がお客様負担となります</td></tr>
+      <tr><th data-i18n="legalPayTiming">お支払い時期</th><td data-i18n="legalPayTimingV">クレジットカード：ご注文確定時／コンビニ払い・銀行振込：ご注文から7日以内（前払い）</td></tr>
+      <tr><th data-i18n="legalDelivery">商品の引渡時期</th><td data-i18n="legalDeliveryV">ご注文・ご入金確認後、通常2〜3営業日以内に発送します</td></tr>
+      <tr><th data-i18n="legalReturn">返品・交換</th><td data-i18n="legalReturnV">未使用品は到着後30日以内に限り返品可（返送料はお客様負担）。不良品は到着後7日以内にご連絡ください（送料当店負担で交換）</td></tr>
+    </table>
+  </div>
+</main>
+
+<!-- ================= PRIVACY ================= -->
+<main id="view-privacy" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="privacyTitle">プライバシーポリシー</span></div>
+    <div class="page-head">
+      <span class="sec-label">Privacy</span>
+      <h2 data-i18n="privacyTitle">プライバシーポリシー</h2>
+    </div>
+    <div class="sample-note-box" data-i18n="sampleNotePrivacy">※ このページは制作サンプル用の文面です。架空の店舗を想定した表記となっています。</div>
+    <div class="prose">
+      <p data-i18n="privIntro">つむぎ堂（以下「当店」）は、お客様の個人情報を適切に取り扱うため、以下の方針を定めます。</p>
+      <h3 data-i18n="priv1h">1. 取得する情報</h3>
+      <p data-i18n="priv1p">ご注文・お問い合わせの際に、お名前、ご住所、電話番号、メールアドレス、お支払いに関する情報を取得します。</p>
+      <h3 data-i18n="priv2h">2. 利用目的</h3>
+      <p data-i18n="priv2p">取得した情報は、商品の発送、ご注文内容の確認、お問い合わせへの回答、サービス改善のためにのみ利用します。</p>
+      <h3 data-i18n="priv3h">3. 第三者提供</h3>
+      <p data-i18n="priv3p">法令に基づく場合を除き、お客様の同意なく第三者に個人情報を提供することはありません。配送業務の委託先（配送業者）には、配送に必要な範囲でのみ情報を提供します。</p>
+      <h3 data-i18n="priv4h">4. 安全管理</h3>
+      <p data-i18n="priv4p">個人情報の漏えい・滅失・改ざんを防ぐため、アクセス制限などの適切な安全管理措置を講じます。</p>
+      <h3 data-i18n="priv5h">5. 開示・訂正・削除</h3>
+      <p data-i18n="priv5p">ご本人からの請求に応じて、保有する個人情報の開示・訂正・削除に速やかに対応します。お問い合わせ窓口までご連絡ください。</p>
+      <h3 data-i18n="priv6h">6. お問い合わせ窓口</h3>
+      <p>support@example.jp（平日10:00–17:00）</p>
+    </div>
+  </div>
+</main>
+
+<!-- ================= JOURNAL ================= -->
+<main id="view-journal" class="view">
+  <div class="page wide">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="navJournal">ジャーナル</span></div>
+    <div class="page-head">
+      <span class="sec-label">Journal</span>
+      <h2 data-i18n="journalTitle">ジャーナル</h2>
+      <p data-i18n="journalSub">道具の選び方と、手入れの読みもの</p>
+    </div>
+    <div class="journal-grid" id="journalList" style="margin-top:6px"></div>
+  </div>
+</main>
+
+<!-- ================= ARTICLE ================= -->
+<main id="view-article" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <a onclick="showPage('journal')" data-i18n="navJournal">ジャーナル</a> ／ <span id="articleCrumb"></span></div>
+    <div class="page-head">
+      <span class="sec-label">Journal</span>
+      <h2 id="articleTitle" style="line-height:1.55"></h2>
+      <div class="article-meta" id="articleMeta"></div>
+    </div>
+    <div class="page-hero-img" style="aspect-ratio:16/9"><img id="articleImg" src="" alt=""></div>
+    <div class="article-body" id="articleBody"></div>
+    <a class="more-link" onclick="showPage('journal')">← <span data-i18n="journalMore">ジャーナル一覧へ</span></a>
+  </div>
+</main>
+
+<!-- ================= NEWS ================= -->
+<main id="view-news" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="nav3">お知らせ</span></div>
+    <div class="page-head">
+      <span class="sec-label">News</span>
+      <h2 data-i18n="newsTitle">お知らせ</h2>
+      <p data-i18n="newsSub">入荷情報と店舗からのご案内</p>
+    </div>
+    <div class="news-list" id="newsListAll" style="margin-top:6px"></div>
+  </div>
+</main>
+
+<!-- ================= CONTACT ================= -->
+<main id="view-contact" class="view">
+  <div class="page">
+    <div class="crumb"><a onclick="showHome()" data-i18n="crumbHome">トップ</a> ／ <span data-i18n="contactTitle">お問い合わせ</span></div>
+    <div class="page-head">
+      <span class="sec-label">Contact</span>
+      <h2 data-i18n="contactTitle">お問い合わせ</h2>
+      <p data-i18n="contactIntro">商品やご注文についてのご質問は、こちらからお送りください。通常2営業日以内に返信します。</p>
+    </div>
+    <div class="form-card" id="contactForm">
+      <label data-i18n="fName">お名前</label>
+      <input type="text" id="c-name" data-i18n-ph="fNamePh" placeholder="例）山田 花子">
+      <label data-i18n="fMail">メールアドレス</label>
+      <input type="email" id="c-mail" placeholder="example@mail.jp">
+      <label data-i18n="contactType">お問い合わせ種別</label>
+      <select id="c-type">
+        <option data-i18n="ctProduct">商品について</option>
+        <option data-i18n="ctOrder">ご注文・配送について</option>
+        <option data-i18n="ctReturn">返品・交換について</option>
+        <option data-i18n="ctOther">その他</option>
+      </select>
+      <label data-i18n="contactBody">お問い合わせ内容</label>
+      <textarea id="c-body"></textarea>
+      <div class="demo-note" data-i18n="contactDemoNote">※ デモサイトのため、このフォームから実際にメッセージが送信されることはありません。</div>
+      <button class="checkout-btn" onclick="sendContact()" data-i18n="contactSend">送信する</button>
+    </div>
+    <div class="form-card" id="contactSent" style="display:none">
+      <div class="sent-box">
+        <div class="big">✉️</div>
+        <h3 data-i18n="contactSentTitle">お問い合わせを受け付けました</h3>
+        <p data-i18n="contactSentText">送信が完了しました（デモ表示）。実際の返信メールは送信されません。</p>
+        <a class="btn btn-primary" style="margin-top:16px" onclick="showHome()" data-i18n="backTop">トップへ戻る</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= CHECKOUT ================= -->
+<main id="view-checkout" class="view">
   <div class="checkout-wrap">
     <h2 data-i18n="coTitle">ご注文手続き</h2>
     <div class="steps">
@@ -339,7 +828,7 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
       </div>
       <div class="demo-note" data-i18n="demoNote">※ デモサイトのため、このフォームから実際の注文・決済は行われません。入力内容が外部に送信されることもありません。</div>
       <button class="checkout-btn" onclick="toConfirm()" data-i18n="toConfirm">確認画面へ進む</button>
-      <a class="back-link" href="#" onclick="backToShop(event)">← <span data-i18n="backShop">買い物を続ける</span></a>
+      <a class="back-link" onclick="showHome()">← <span data-i18n="backShop">買い物を続ける</span></a>
     </div>
 
     <div id="coConfirm" class="form-card" style="display:none">
@@ -347,7 +836,7 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
       <div id="confirmSums" style="margin-top:14px"></div>
       <div class="demo-note" data-i18n="demoNote2">※ デモサイトのため、「注文を確定する」を押しても実際の決済は行われません。</div>
       <button class="checkout-btn" onclick="placeOrder()" data-i18n="placeOrder">注文を確定する</button>
-      <a class="back-link" href="#" onclick="backToForm(event)">← <span data-i18n="backForm">入力に戻る</span></a>
+      <a class="back-link" onclick="backToForm(event)">← <span data-i18n="backForm">入力に戻る</span></a>
     </div>
 
     <div id="coComplete" class="form-card" style="display:none">
@@ -357,7 +846,7 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
         <p data-i18n="doneText">注文が完了しました（デモ表示）。確認メールは送信されません。</p>
         <div class="order-no" id="orderNo">TSM-000000</div>
         <br>
-        <a class="btn btn-primary" href="#" onclick="backToShop(event)" data-i18n="backTop">トップへ戻る</a>
+        <a class="btn btn-primary" onclick="showHome()" data-i18n="backTop">トップへ戻る</a>
       </div>
     </div>
   </div>
@@ -366,20 +855,34 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
 <footer>
   <div class="footer-in">
     <div>
-      <h4>つむぎ堂（架空の店舗）</h4>
+      <div class="flogo">つむぎ堂</div>
       <p data-i18n="footAbout">日々のくらしに寄り添う道具を集めた、小さな雑貨のオンラインストアです。※この店舗は制作サンプル用の架空の店舗です。</p>
+      <div class="footer-social">
+        <a onclick="return demoLink(event)">💬 LINE</a>
+        <a onclick="return demoLink(event)">📷 Instagram</a>
+      </div>
+    </div>
+    <div>
+      <h4 data-i18n="footShop">お買い物</h4>
+      <a onclick="showShop('kitchen')" data-i18n="tileKitchen">キッチン</a>
+      <a onclick="showShop('living')" data-i18n="tileLiving">リビング</a>
+      <a onclick="showShop('bath')" data-i18n="tileBath">バス・ケア</a>
+      <a onclick="showShop('paper')" data-i18n="tilePaper">文具・紙もの</a>
+      <a onclick="showShop('all')" data-i18n="nav1">商品一覧</a>
     </div>
     <div>
       <h4 data-i18n="footGuide">ご利用案内</h4>
-      <a href="#guide" data-i18n="nav2">配送・お支払い</a>
-      <a href="#guide" data-i18n="footReturns">返品・交換について</a>
-      <a href="#news" data-i18n="nav3">お知らせ</a>
+      <a onclick="showPage('guide')" data-i18n="nav2">ご利用ガイド</a>
+      <a onclick="showPage('faq')" data-i18n="faqTitle">よくある質問</a>
+      <a onclick="showPage('legal')" data-i18n="legalTitle">特定商取引法に基づく表記</a>
+      <a onclick="showPage('privacy')" data-i18n="privacyTitle">プライバシーポリシー</a>
+      <a onclick="showPage('contact')" data-i18n="contactTitle">お問い合わせ</a>
+      <a onclick="showPage('brand')" data-i18n="navBrand">私たちについて</a>
     </div>
     <div>
-      <h4 data-i18n="footContact">お問い合わせ</h4>
-      <a href="#" onclick="return demoLink(event)" data-i18n="lineBtn">公式LINEで相談する</a>
-      <a href="#" onclick="return demoLink(event)">Instagram</a>
-      <p style="margin-top:8px">support@example.jp<br>（平日10:00–17:00）</p>
+      <h4 data-i18n="footContact">お問い合わせ・お支払い</h4>
+      <p>support@example.jp<br><span data-i18n="legalHoursV">平日10:00–17:00（土日祝・年末年始を除く）</span></p>
+      <div class="pay-badges"><span>VISA</span><span>Mastercard</span><span>JCB</span><span>AMEX</span><span data-i18n="payConbini">コンビニ払い</span><span data-i18n="payBank">銀行振込</span></div>
     </div>
   </div>
   <div class="copyright">© 2026 TSUMUGIDO — Demo store created by MOCOCO as a design sample（制作サンプル）</div>
@@ -396,71 +899,71 @@ footer a{color:#cfc6b8;text-decoration:none;display:block;margin:4px 0}
   <div class="drawer-foot" id="cartFoot"></div>
 </aside>
 
-<!-- product modal -->
-<div class="modal" id="productModal">
-  <div class="overlay show" style="position:absolute" onclick="closeAll()"></div>
-  <div class="modal-box">
-    <button class="icon-btn modal-close" onclick="closeAll()">✕</button>
-    <div class="modal-grid">
-      <div class="modal-art" id="modalArt"></div>
-      <div class="modal-copy" id="modalCopy"></div>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 /* ============ data ============ */
 const PRODUCTS = [
- {id:1, cat:'kitchen', price:2420, badge:'popular', bg:'linear-gradient(135deg,#f3e3cf,#e8cfae)', ink:'#a8642f',
-  ja:{name:'手吹きガラスのマグカップ', desc:'職人がひとつずつ吹き上げた、口当たりのなめらかなマグ。容量300ml、電子レンジ・食洗機対応。'},
-  en:{name:'Hand-Blown Glass Mug', desc:'Mouth-blown by artisans for a smooth lip feel. 300ml, microwave & dishwasher safe.'},
-  icon:'<svg viewBox="0 0 100 100"><path d="M25 30h45l-4 42a10 10 0 0 1-10 9H39a10 10 0 0 1-10-9L25 30Z" fill="#fff" stroke="#a8642f" stroke-width="3"/><path d="M70 40c10-2 16 4 15 11-1 8-8 12-17 11" fill="none" stroke="#a8642f" stroke-width="5"/><path d="M33 44h34" stroke="#d9b98c" stroke-width="5" stroke-linecap="round"/></svg>'},
- {id:2, cat:'kitchen', price:1650, badge:'', bg:'linear-gradient(135deg,#eef0e4,#dde3cb)', ink:'#6d7c52',
-  ja:{name:'リネンのキッチンクロス（2枚組）', desc:'吸水性に優れた欧州産リネン100%。使うほど柔らかく、乾きも早い定番クロス。'},
-  en:{name:'Linen Kitchen Cloths (Set of 2)', desc:'100% European linen with excellent absorbency. Softer with every wash, quick to dry.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="26" y="20" width="48" height="60" rx="5" fill="#fff" stroke="#6d7c52" stroke-width="3"/><path d="M26 34h48M26 66h48" stroke="#b9c49c" stroke-width="4"/><path d="M38 20v60M62 20v60" stroke="#e3e8d2" stroke-width="3"/></svg>'},
- {id:3, cat:'kitchen', price:3080, badge:'new', bg:'linear-gradient(135deg,#efe9e2,#ddd2c2)', ink:'#7a6a55',
-  ja:{name:'陶器の平皿 21cm（備前風）', desc:'土の質感を残した焼き締め風の平皿。和洋どちらの料理も受け止める、毎日の主役皿。'},
-  en:{name:'Stoneware Flat Plate 21cm', desc:'Rustic wood-fired style plate that suits both Japanese and Western dishes.'},
-  icon:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="36" ry="13" fill="#fff" stroke="#7a6a55" stroke-width="3"/><ellipse cx="50" cy="52" rx="36" ry="13" fill="#f4ede1" stroke="#7a6a55" stroke-width="3"/><ellipse cx="50" cy="52" rx="20" ry="6" fill="#e6d9c3"/></svg>'},
- {id:4, cat:'kitchen', price:4950, badge:'', bg:'linear-gradient(135deg,#f6ead9,#eeddc0)', ink:'#96682e',
-  ja:{name:'無垢材カトラリーセット（4本）', desc:'山桜の無垢材を削り出した、スプーン・フォーク各2本のセット。オイル仕上げ。'},
-  en:{name:'Solid Wood Cutlery Set (4 pcs)', desc:'Spoons and forks carved from solid wild cherry wood with an oil finish.'},
-  icon:'<svg viewBox="0 0 100 100"><ellipse cx="38" cy="30" rx="9" ry="13" fill="#fff" stroke="#96682e" stroke-width="3"/><path d="M38 43v34" stroke="#96682e" stroke-width="5" stroke-linecap="round"/><path d="M62 18v16M54 18v14a8 8 0 0 0 16 0V18M62 34v43" stroke="#96682e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'},
- {id:5, cat:'living', price:2750, badge:'popular', bg:'linear-gradient(135deg,#e9efe6,#d5dfcc)', ink:'#5f7050',
-  ja:{name:'アロマキャンドル（ひのき）', desc:'国産ひのきの精油をブレンドしたソイワックスキャンドル。燃焼時間は約35時間。'},
-  en:{name:'Aroma Candle — Hinoki', desc:'Soy wax candle blended with Japanese hinoki essential oil. Burns for approx. 35 hours.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="30" y="38" width="40" height="42" rx="6" fill="#fff" stroke="#5f7050" stroke-width="3"/><path d="M50 18c5 7 5 11 0 15-5-4-5-8 0-15Z" fill="#e8a13c"/><rect x="38" y="54" width="24" height="12" rx="3" fill="#dfe7d2"/></svg>'},
- {id:6, cat:'living', price:3300, badge:'', bg:'linear-gradient(135deg,#f3e8dd,#e7d3bd)', ink:'#a05c33',
-  ja:{name:'綿麻クッションカバー 45×45', desc:'ざっくりとした織りが心地よい綿麻混カバー。ファスナー付きで洗濯機洗い可。'},
-  en:{name:'Cotton-Linen Cushion Cover 45×45', desc:'Breathable cotton-linen weave with a hidden zipper. Machine washable.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="22" y="24" width="56" height="52" rx="12" fill="#fff" stroke="#a05c33" stroke-width="3"/><path d="M30 38c12 6 28 6 40 0M30 62c12-6 28-6 40 0" stroke="#e0c39f" stroke-width="4" fill="none"/></svg>'},
- {id:7, cat:'living', price:3960, badge:'', bg:'linear-gradient(135deg,#f7efdd,#efdfba)', ink:'#96702a',
-  ja:{name:'籐の収納バスケット M', desc:'手編みの籐バスケット。ブランケットや雑誌の収納に。持ち手付きで移動も楽に。'},
-  en:{name:'Rattan Storage Basket — M', desc:'Hand-woven rattan basket for blankets and magazines, with sturdy handles.'},
-  icon:'<svg viewBox="0 0 100 100"><path d="M24 42h52l-5 36a8 8 0 0 1-8 7H37a8 8 0 0 1-8-7L24 42Z" fill="#fff" stroke="#96702a" stroke-width="3"/><path d="M24 56h50M27 68h46" stroke="#dcc493" stroke-width="4"/><path d="M34 42c0-10 6-16 16-16s16 6 16 16" fill="none" stroke="#96702a" stroke-width="4"/></svg>'},
- {id:8, cat:'living', price:5280, badge:'new', bg:'linear-gradient(135deg,#eceae6,#d8d5cd)', ink:'#5c574e',
-  ja:{name:'帆布トートバッグ（倉敷帆布）', desc:'厚手の国産帆布を使った、A4が入るトート。内ポケット2つ、マグネット開閉。'},
-  en:{name:'Canvas Tote Bag', desc:'Sturdy Japanese canvas tote that fits A4 documents, with two inner pockets.'},
-  icon:'<svg viewBox="0 0 100 100"><path d="M26 38h48l4 44a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6l4-44Z" fill="#fff" stroke="#5c574e" stroke-width="3"/><path d="M38 38V28a12 12 0 0 1 24 0v10" fill="none" stroke="#5c574e" stroke-width="4"/><rect x="42" y="56" width="16" height="11" rx="2" fill="#ddd8cd"/></svg>'},
- {id:9, cat:'bath', price:2860, badge:'', bg:'linear-gradient(135deg,#e6f0ee,#cfe3de)', ink:'#41766a',
-  ja:{name:'ハンドソープ＆クリームセット', desc:'植物由来の洗浄成分でやさしく洗い上げるソープと、シアバター配合クリームのギフトセット。'},
-  en:{name:'Hand Soap & Cream Set', desc:'Plant-based gentle hand soap paired with a shea-butter hand cream. Gift-ready box.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="30" y="40" width="18" height="38" rx="5" fill="#fff" stroke="#41766a" stroke-width="3"/><path d="M39 40V30h10" stroke="#41766a" stroke-width="4" fill="none"/><rect x="56" y="48" width="18" height="30" rx="6" fill="#fff" stroke="#41766a" stroke-width="3"/><path d="M56 58h18" stroke="#bcd6cf" stroke-width="4"/></svg>'},
- {id:10, cat:'bath', price:3850, badge:'popular', bg:'linear-gradient(135deg,#eef2f7,#d7e2ec)', ink:'#4d6a86',
-  ja:{name:'バスタオル（今治・オーガニック）', desc:'今治産オーガニックコットンのバスタオル。吸水性と速乾性を両立した、ホテル仕様の厚み。'},
-  en:{name:'Bath Towel — Imabari Organic', desc:'Imabari-made organic cotton bath towel with hotel-grade thickness and quick drying.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="24" y="22" width="52" height="56" rx="6" fill="#fff" stroke="#4d6a86" stroke-width="3"/><path d="M24 34h52M24 66h52" stroke="#b9cbdd" stroke-width="5"/><path d="M32 46h36M32 54h36" stroke="#e2ebf3" stroke-width="3"/></svg>'},
- {id:11, cat:'paper', price:1320, badge:'', bg:'linear-gradient(135deg,#f7f1e3,#eee0c6)', ink:'#8a6d2f',
-  ja:{name:'和紙のノート A5（方眼）', desc:'越前和紙を綴じたA5ノート。万年筆でもにじみにくい、なめらかな書き心地。'},
-  en:{name:'Washi Notebook A5 — Grid', desc:'A5 notebook bound with Echizen washi paper. Smooth, fountain-pen friendly.'},
-  icon:'<svg viewBox="0 0 100 100"><rect x="28" y="18" width="46" height="62" rx="4" fill="#fff" stroke="#8a6d2f" stroke-width="3"/><path d="M28 32h46M28 48h46M28 64h46M44 18v62M60 18v62" stroke="#ecdfc2" stroke-width="3"/></svg>'},
- {id:12, cat:'paper', price:2200, badge:'', bg:'linear-gradient(135deg,#f3ede2,#e4d8c3)', ink:'#7d6234',
-  ja:{name:'真鍮のボールペン', desc:'使い込むほどに味わいが深まる真鍮軸。重みのある書き心地で、贈り物にも。'},
-  en:{name:'Brass Ballpoint Pen', desc:'A solid brass pen that ages beautifully with use. Nicely weighted for daily writing.'},
-  icon:'<svg viewBox="0 0 100 100"><path d="M30 70 66 22l8 6L38 76l-12 4 4-10Z" fill="#fff" stroke="#7d6234" stroke-width="3"/><path d="M60 28l8 6" stroke="#c8a75a" stroke-width="5"/></svg>'}
+ {id:1, cat:'kitchen', price:2420, badge:'popular', img:'assets/product-01-mug.jpg', sub:'assets/product-01-mug-sub.jpg',
+  ja:{name:'手吹きガラスのマグカップ', desc:'職人がひとつずつ吹き上げた、口当たりのなめらかなマグ。光を受けて表情を変える手吹きガラスならではの揺らぎが魅力です。容量300ml。',
+      material:'耐熱ガラス', size:'約φ85×H90mm／容量300ml', care:'食器洗い乾燥機・電子レンジ対応。中性洗剤での手洗いも可'},
+  en:{name:'Hand-Blown Glass Mug', desc:'Mouth-blown by artisans for a smooth lip feel. The gentle waviness unique to hand-blown glass changes with the light. 300ml.',
+      material:'Heat-resistant glass', size:'Approx. φ85 × H90mm / 300ml', care:'Dishwasher & microwave safe. Hand wash with mild detergent'}},
+ {id:2, cat:'kitchen', price:1650, badge:'', img:'assets/product-02-cloth.jpg', sub:'assets/product-02-cloth-sub.jpg',
+  ja:{name:'リネンのキッチンクロス（2枚組）', desc:'吸水性に優れた欧州産リネン100%。使うほど柔らかく、乾きも早い、台所の定番クロスです。',
+      material:'リネン100%（欧州産）', size:'約45×65cm／2枚組', care:'洗濯機可（洗濯ネット使用）。乾燥機は避けてください'},
+  en:{name:'Linen Kitchen Cloths (Set of 2)', desc:'100% European linen with excellent absorbency. Softer with every wash and quick to dry — a kitchen staple.',
+      material:'100% linen (European)', size:'Approx. 45 × 65cm / set of 2', care:'Machine washable (use a laundry net). Avoid tumble drying'}},
+ {id:3, cat:'kitchen', price:3080, badge:'new', img:'assets/product-03-plate.jpg', sub:'assets/product-03-plate-sub.jpg',
+  ja:{name:'陶器の平皿 21cm（備前風）', desc:'土の質感を残した焼き締め風の平皿。和洋どちらの料理も受け止める、毎日の主役皿です。一点ごとに焼き色が異なります。',
+      material:'陶器（焼き締め風）', size:'約φ210×H25mm', care:'電子レンジ・食洗機対応。風合いを保つには手洗いがおすすめです'},
+  en:{name:'Stoneware Flat Plate 21cm', desc:'Rustic wood-fired style flat plate that keeps the texture of the clay. Suits both Japanese and Western dishes; each piece fires differently.',
+      material:'Stoneware (wood-fired style)', size:'Approx. φ210 × H25mm', care:'Microwave & dishwasher safe. Hand washing recommended to preserve texture'}},
+ {id:4, cat:'kitchen', price:4950, badge:'', img:'assets/product-04-board.jpg', sub:'assets/product-04-board-sub.jpg',
+  ja:{name:'オリーブウッドのカッティングボード', desc:'密度の高いオリーブウッドを削り出したまな板。美しい木目で、チーズやパンをのせてそのまま食卓にも出せます。',
+      material:'オリーブウッド（オイル仕上げ）', size:'約38×18×厚さ2cm', care:'使用後は手洗いし、よく乾燥させてください。月1回程度のオイルメンテナンスがおすすめです'},
+  en:{name:'Olive Wood Cutting Board', desc:'Carved from dense olive wood with beautiful grain. Doubles as a serving board for cheese and bread at the table.',
+      material:'Olive wood (oil finish)', size:'Approx. 38 × 18 × 2cm', care:'Hand wash and dry thoroughly. Occasional oiling keeps the wood rich'}},
+ {id:5, cat:'kitchen', price:6600, badge:'popular', img:'assets/product-05-cutlery.jpg', sub:'assets/product-05-cutlery-sub.jpg',
+  ja:{name:'真鍮のカトラリーセット（3本）', desc:'使い込むほどに深い色合いへ育つ真鍮の、ナイフ・フォーク・スプーンのセット。手になじむ重みと、落ち着いた艶が食卓を引き締めます。',
+      material:'真鍮', size:'ナイフ約21cm／フォーク約19cm／スプーン約19cm', care:'手洗い推奨。変色が気になる場合は真鍮用クロスで磨いてください'},
+  en:{name:'Brass Cutlery Set (3 pcs)', desc:'A knife, fork and spoon in solid brass that deepens in color with use. Comfortable weight and a calm sheen for the table.',
+      material:'Brass', size:'Knife 21cm / fork 19cm / spoon 19cm', care:'Hand wash recommended. Polish with a brass cloth if tarnish appears'}},
+ {id:6, cat:'living', price:5280, badge:'', img:'assets/product-06-apron.jpg', sub:'assets/product-06-apron-sub.jpg',
+  ja:{name:'綿麻のエプロン', desc:'ざっくりとした織りが心地よい綿麻混のエプロン。後ろで結ぶクロス仕様で肩が凝りにくく、大きなポケット付きです。',
+      material:'綿55%・麻45%', size:'着丈約95cm／フリーサイズ', care:'洗濯機可（洗濯ネット使用）。形を整えて干してください'},
+  en:{name:'Cotton-Linen Apron', desc:'A breathable cotton-linen apron with cross-back straps that rest easy on the shoulders, and a large front pocket.',
+      material:'55% cotton, 45% linen', size:'Length 95cm / free size', care:'Machine washable (use a laundry net). Reshape and line dry'}},
+ {id:7, cat:'kitchen', price:2860, badge:'', img:'assets/product-07-bowl.jpg', sub:'assets/product-07-bowl-sub.jpg',
+  ja:{name:'陶器のボウル（和モダン）', desc:'マットな質感とすっきりした形の、和モダンなボウル。汁物にも丼にも、小鉢のまとめ役にもなる使い勝手の良いサイズです。',
+      material:'陶器', size:'約φ150×H75mm', care:'電子レンジ・食洗機対応'},
+  en:{name:'Ceramic Bowl — Wa-Modern', desc:'A matte, cleanly shaped bowl in a modern Japanese style. A versatile size for soups, rice bowls and sides.',
+      material:'Stoneware', size:'Approx. φ150 × H75mm', care:'Microwave & dishwasher safe'}},
+ {id:8, cat:'living', price:3960, badge:'new', img:'assets/product-08-vase.jpg', sub:'assets/product-08-vase-sub.jpg',
+  ja:{name:'ガラスのフラワーベース', desc:'手吹きガラスの柔らかな曲線が美しい一輪挿し。枝ものを一 stem 活けるだけで、窓辺の景色が整います。',
+      material:'手吹きガラス', size:'約φ100×H200mm', care:'手洗い推奨。水垢は薄めたクエン酸水で落とせます'},
+  en:{name:'Glass Flower Vase', desc:'A hand-blown vase with soft organic curves. A single branch is enough to compose a windowsill.',
+      material:'Hand-blown glass', size:'Approx. φ100 × H200mm', care:'Hand wash recommended. Remove scale with diluted citric acid water'}},
+ {id:9, cat:'living', price:2750, badge:'popular', img:'assets/product-09-candle.jpg', sub:'assets/product-09-candle-sub.jpg',
+  ja:{name:'ソイワックスのアロマキャンドル', desc:'大豆由来のソイワックスに、ほのかなウッディノートをブレンド。すすが出にくく、穏やかな炎が約35時間楽しめます。',
+      material:'ソイワックス、ガラス容器、木製フタ', size:'約φ70×H85mm／燃焼時間 約35時間', care:'火のそばを離れないでください。初回は表面全体が溶けるまで灯すと均一に減ります'},
+  en:{name:'Soy Wax Aroma Candle', desc:'Soy wax with a gentle woody note. Low-soot, calm flame for about 35 hours of burn time.',
+      material:'Soy wax, glass jar, wooden lid', size:'Approx. φ70 × H85mm / burns approx. 35 hours', care:'Never leave a lit candle unattended. On first use, let the surface melt fully for an even burn'}},
+ {id:10, cat:'bath', price:3300, badge:'', img:'assets/product-10-soap.jpg', sub:'assets/product-10-soap-sub.jpg',
+  ja:{name:'ハンドソープ＆ソープディッシュ', desc:'植物由来の洗浄成分でやさしく洗い上げるハンドソープと、手作りの陶器ソープディッシュのセット。洗面所の景色を整えます。',
+      material:'ハンドソープ：植物由来洗浄成分／ディッシュ：陶器', size:'ソープ250ml／固形石けん90g', care:'直射日光・高温多湿を避けて保管してください。ディッシュは水洗い可'},
+  en:{name:'Hand Soap & Soap Dish Set', desc:'A gentle plant-based hand soap paired with a handmade ceramic soap dish — a set that tidies the washstand.',
+      material:'Soap: plant-based cleansing agents / dish: ceramic', size:'Soap 250ml / bar soap 90g', care:'Store away from direct sunlight and humidity. The dish is washable'}},
+ {id:11, cat:'living', price:3850, badge:'', img:'assets/product-11-cushion.jpg', sub:'assets/product-11-cushion-sub.jpg',
+  ja:{name:'リネンのクッションカバー', desc:'さらりとした肌触りのリネン100%カバー。洗うほどに柔らかく育ち、季節を問わず使えます。隠しファスナー仕様です。',
+      material:'リネン100%（カバーのみ）', size:'45×45cmのクッション対応', care:'洗濯機可（洗濯ネット使用）。中身は含まれません'},
+  en:{name:'Linen Cushion Cover', desc:'A crisp 100% linen cover that softens with washing and works in every season. Hidden zipper. Cover only.',
+      material:'100% linen (cover only)', size:'For 45 × 45cm cushions', care:'Machine washable (use a laundry net). Insert not included'}},
+ {id:12, cat:'paper', price:4400, badge:'', img:'assets/product-12-notebook.jpg', sub:'assets/product-12-notebook-sub.jpg',
+  ja:{name:'和紙のノート＆万年筆セット', desc:'越前和紙を綴じたA5ノートと、真鍮の装飾が映える万年筆のセット。万年筆でもにじみにくい、なめらかな書き心地です。ギフトにも。',
+      material:'ノート：越前和紙／万年筆：樹脂軸・真鍮リング', size:'ノートA5・96ページ／万年筆 約14cm', care:'ノートは水濡れにご注意ください。万年筆は付属のコンバーター式です'},
+  en:{name:'Washi Notebook & Fountain Pen Set', desc:'An A5 notebook bound with Echizen washi and a fountain pen with brass accents. Smooth, feather-resistant writing — a fine gift.',
+      material:'Notebook: Echizen washi / pen: resin barrel, brass ring', size:'Notebook A5, 96 pages / pen approx. 14cm', care:'Keep the notebook dry. The pen uses the included converter'}}
 ];
 const CATS = [
  {id:'all', ja:'すべて', en:'All'},
@@ -469,106 +972,329 @@ const CATS = [
  {id:'bath', ja:'バス・ケア', en:'Bath & Care'},
  {id:'paper', ja:'文具・紙もの', en:'Stationery'}
 ];
+const ARTICLES = [
+ {id:1, img:'assets/journal-vessels.jpg', date:'2026.11.28',
+  ja:{title:'器の選び方 — 毎日の食卓を整える3つの基準', lead:'揃えすぎず、増やしすぎず。長く使う器を選ぶための、つむぎ堂の基準を紹介します。',
+   body:['<h3>1. 「毎日の料理」を思い浮かべる</h3><p>器選びで最初に考えるのは、特別な日の料理ではなく、平日の夕食です。味噌汁とごはん、焼き魚と小鉢。普段の献立が無理なく収まる大きさと深さを選ぶと、出番の多い器になります。逆に、来客用と決めて買った器ほど、棚の奥に眠りがちです。</p>',
+   '<h3>2. 素材の「育ち方」で選ぶ</h3><p>陶器は使うほどに色合いが深まり、ガラスは光の受け方が季節で変わります。真鍮や木も同じで、時間とともに表情が育つ素材は、多少の小傷さえ愛着に変わります。長く使う前提なら、傷がつかないことより「傷が味になること」を基準にしてください。</p>',
+   '<h3>3. 重ねられるかどうか</h3><p>収納は暮らしの制約です。同型・同系の器は重ねて仕舞えるため、少ない棚でも回ります。買い足すときは、今ある器と重ねられるか、並べたときの色の相性はどうかを確かめるのがおすすめです。</p>',
+   '<p>器は一度に揃えるものではなく、暮らしに合わせて少しずつ育てるものです。まずは毎日使う一枚から。つむぎ堂の平皿とボウルは、この3つの基準で選んだ定番です。</p>']},
+  en:{title:'How to Choose Vessels: Three Rules for the Everyday Table', lead:'Not too matched, not too many. The standards TSUMUGIDO uses to choose vessels that last.',
+   body:['<h3>1. Picture your everyday meals</h3><p>Choose for weekday dinners, not special occasions. A size and depth that comfortably holds soup, rice and a small side will earn its place; “for guests” pieces tend to sleep in the cupboard.</p>',
+   '<h3>2. Choose materials that age well</h3><p>Stoneware deepens in tone, glass changes with the seasons’ light, brass and wood gain character. When a material ages gracefully, small marks become attachment rather than damage.</p>',
+   '<h3>3. Check that it stacks</h3><p>Storage is a real constraint. Pieces of a family stack neatly and live well in a small cupboard. When adding, check stacking and color harmony with what you own.</p>',
+   '<p>Vessels are grown into a home, not bought all at once. Start with the one piece you will use every day.</p>']}},
+ {id:2, img:'assets/journal-linen.jpg', date:'2026.11.18',
+  ja:{title:'リネンを長く使うための、洗い方と乾かし方', lead:'洗うほど柔らかくなるのがリネンの魅力。正しい手入れで、その変化を長く楽しめます。',
+   body:['<h3>洗濯は「たっぷりの水」と「ネット」</h3><p>リネンは水を含むと繊維が膨らみ、摩擦に弱くなります。洗濯ネットに入れ、たっぷりの水で泳がせるように洗うのが基本です。洗剤は中性のものを少量。柔軟剤は吸水性を落とすため、使い始めの数か月は避けるのがおすすめです。</p>',
+   '<h3>乾かし方は「風通し」と「形」</h3><p>脱水は短めにし、パンパンと叩いてシワを伸ばしてから、形を整えて陰干しします。リネンは乾きが早いので、長時間の直射日光は色あせのもと。風の通る日陰が最適です。乾燥機は縮みと繊維の傷みの原因になるため避けてください。</p>',
+   '<h3>アイロンは「湿り気」が残るうちに</h3><p>完全に乾く前に軽くアイロンをかけると、シャリ感が戻ります。ただし、少しのシワはリネンの表情のうち。きちっとしすぎない方が、暮らしになじみます。</p>',
+   '<p>新品の張りがほぐれて、くったりと柔らかくなるまでが、リネンの「育ち」の時間です。焦らず、洗うたびの変化を楽しんでください。</p>']},
+  en:{title:'Washing and Drying Linen So It Lasts', lead:'Linen softens with every wash. With the right care, you can enjoy that change for years.',
+   body:['<h3>Wash with plenty of water, in a net</h3><p>Linen fibers swell in water and dislike friction. Use a laundry net, a full load of water, and a little neutral detergent. Skip fabric softener in the first months — it reduces absorbency.</p>',
+   '<h3>Dry with air and shape</h3><p>Spin briefly, shake out wrinkles, reshape and dry in breezy shade. Linen dries fast; long direct sun fades it, and tumble drying shrinks and weakens it.</p>',
+   '<h3>Iron while slightly damp</h3><p>A light press before it fully dries restores the crisp feel — though a few soft wrinkles are part of linen’s charm.</p>',
+   '<p>The weeks in which new linen loosens and softens are its growing season. Enjoy the change, wash by wash.</p>']}},
+ {id:3, img:'assets/story-window.jpg', date:'2026.11.05',
+  ja:{title:'季節のしつらえ — 窓辺に小さな緑を', lead:'部屋の印象は、窓辺で決まります。一枝の緑と光の受け方で、暮らしの景色を整える話。',
+   body:['<h3>窓辺は部屋の「顔」</h3><p>光が入る場所には、自然と目が向かいます。窓辺に緑が一枝あるだけで、部屋全体の空気が澄んで見えるのはそのためです。大きな観葉植物でなくても構いません。ガラスのベースに枝ものを一本、それだけで十分です。</p>',
+   '<h3>ガラスが光を運ぶ</h3><p>手吹きガラスのベースは、光を受けて小さな影と反射を落とします。朝と夕方で表情が変わるので、窓辺は一日の中でもいちばん変化のある場所になります。水替えのついでに置き場所を少し動かすだけでも、新鮮に見えます。</p>',
+   '<h3>季節の枝を選ぶ</h3><p>春は若葉、夏は涼しげな草もの、秋は実もの、冬は常緑の枝。スーパーや花屋の店先で「今週の枝」を選ぶ習慣がつくと、季節の移ろいが暮らしに入ってきます。高価な花でなく、枝一本の潔さがつむぎ堂の好みです。</p>']},
+  en:{title:'Seasonal Styling: A Little Green by the Window', lead:'A room’s impression is set at the window. One branch and the way light falls can compose the whole view.',
+   body:['<h3>The window is the room’s face</h3><p>Eyes travel to the light. A single branch by the window clears the air of the whole room — no large plant required; one stem in a glass vase is enough.</p>',
+   '<h3>Glass carries the light</h3><p>Hand-blown glass throws small shadows and reflections that change from morning to evening. Even moving the vase slightly when you change the water refreshes the scene.</p>',
+   '<h3>Choose the season’s branch</h3><p>Young leaves in spring, cool grasses in summer, berries in autumn, evergreen in winter. Making a habit of picking “this week’s branch” lets the seasons into daily life.</p>']}}
+];
+const FAQS = [
+ {ja:{q:'注文してから届くまで、何日かかりますか？', a:'通常、ご注文・ご入金の確認後2〜3営業日以内に発送します。発送時に配送会社の追跡番号をメールでお知らせします。地域によって、到着まで発送から1〜3日ほどかかります。'},
+  en:{q:'How long does delivery take?', a:'We ship within 2–3 business days after order and payment confirmation, and email you the tracking number. Delivery then takes about 1–3 days depending on the region.'}},
+ {ja:{q:'送料はいくらですか？', a:'全国一律770円（税込）です。お買い上げ合計8,000円以上で送料は無料になります。沖縄・離島など一部地域では追加送料をいただく場合があります。'},
+  en:{q:'How much is shipping?', a:'A flat ¥770 (tax incl.) nationwide, free on orders over ¥8,000. Remote islands may incur an additional charge.'}},
+ {ja:{q:'支払い方法には何がありますか？', a:'クレジットカード（VISA／Mastercard／JCB／AMEX）、コンビニ払い（前払い）、銀行振込（前払い）に対応しています。コンビニ払いと銀行振込は、ご入金確認後の発送となります。'},
+  en:{q:'What payment methods do you accept?', a:'Credit card (VISA / Mastercard / JCB / AMEX), convenience store payment (prepaid) and bank transfer (prepaid). Prepaid orders ship after payment is confirmed.'}},
+ {ja:{q:'返品・交換はできますか？', a:'未使用品は到着後30日以内に限り可能です。まずお問い合わせからご連絡ください。不良品は到着後7日以内にご連絡いただければ、送料当店負担で交換します。食品・セール品は対象外です。'},
+  en:{q:'Can I return or exchange an item?', a:'Unused items can be returned within 30 days of delivery — please contact us first. Defective items reported within 7 days are exchanged with return shipping on us. Food and sale items are excluded.'}},
+ {ja:{q:'ギフト包装はできますか？', a:'はい。ご注文手続きの際にギフト包装希望とお知らせいただければ、簡易包装（無料）でお包みします。メッセージカードの同梱、金額を記載しない納品書の発行も可能です。'},
+  en:{q:'Do you offer gift wrapping?', a:'Yes — simple gift wrapping is free on request at checkout. We can include a message card and issue a delivery note without prices.'}},
+ {ja:{q:'注文内容の変更やキャンセルはできますか？', a:'発送前であれば可能です。お早めにお問い合わせください。発送後の変更・キャンセルは、返品の手続きとして承ります。'},
+  en:{q:'Can I change or cancel my order?', a:'Yes, before shipment — please contact us as soon as possible. After shipment, changes are handled as a return.'}},
+ {ja:{q:'在庫切れの商品は再入荷しますか？', a:'作り手の生産状況により異なります。商品ページやお知らせで再入荷のご案内をしますので、ご確認ください。個別の入荷連絡をご希望の場合はお問い合わせください。'},
+  en:{q:'Do out-of-stock items come back?', a:'It depends on the maker’s production schedule. Restocks are announced on product pages and in News; contact us if you would like a personal notice.'}},
+ {ja:{q:'領収書は発行できますか？', a:'はい。ご注文時の備考またはお問い合わせからご依頼いただければ、PDF形式の領収書をメールでお送りします。'},
+  en:{q:'Can you issue a receipt?', a:'Yes. Request one in the order notes or via the contact form, and we will email a PDF receipt.'}},
+ {ja:{q:'海外への発送はしていますか？', a:'現在、発送は日本国内のみです。海外発送の開始時期は未定ですが、決まり次第お知らせでご案内します。'},
+  en:{q:'Do you ship internationally?', a:'Currently we ship within Japan only. Any change will be announced in News.'}},
+ {ja:{q:'商品の手入れ方法を相談できますか？', a:'はい。素材ごとの手入れ方法は各商品ページの仕様欄と、ジャーナルの記事で紹介しています。具体的なご相談はお問い合わせからどうぞ。'},
+  en:{q:'Can I ask about caring for a product?', a:'Yes — care instructions are listed on each product page and in our Journal articles. For specifics, please use the contact form.'}}
+];
+const NEWS = [
+ {date:'2026.12.01', tag:'tagStock', ja:'冬の新作「ソイワックスのアロマキャンドル」が入荷しました', en:'New for winter: our soy wax aroma candle has arrived'},
+ {date:'2026.11.28', tag:'tagColumn', ja:'ジャーナル「器の選び方 — 毎日の食卓を整える3つの基準」を公開しました', en:'Journal: “How to Choose Vessels” is now published'},
+ {date:'2026.11.24', tag:'tagColumn', ja:'ジャーナル「リネンを長く使うための、洗い方と乾かし方」を公開しました', en:'Journal: “Washing and Drying Linen So It Lasts” is now published'},
+ {date:'2026.11.15', tag:'tagInfo', ja:'年末年始の発送スケジュールについて', en:'Holiday shipping schedule'},
+ {date:'2026.11.08', tag:'tagStock', ja:'真鍮のカトラリーセットが再入荷しました', en:'The brass cutlery set is back in stock'},
+ {date:'2026.11.01', tag:'tagInfo', ja:'冬のギフト包装（無料）の受付を開始しました', en:'Free winter gift wrapping is now available'}
+];
+
 const I18N = {
- ja:{band:'制作サンプル（モデルケース）｜これはMOCOCOの制作見本として作られた架空の店舗のデモサイトです。実在の店舗ではなく、実際の注文・決済は行われません。',
-  nav1:'商品一覧',nav2:'配送・お支払い',nav3:'お知らせ',cart:'カート',cartTitle:'ショッピングカート',
-  heroTag:'2026 Winter Collection',heroTitle:'毎日に、ちょうどいい<br>心地よさを。',heroText:'つむぎ堂は、台所・リビング・水まわりの「長く使える定番」を集めた小さな雑貨店です。国内の作り手と選んだ道具を、送料込みの分かりやすい価格でお届けします。',heroCta1:'商品を見る',heroCta2:'配送・お支払いについて',
+ ja:{band:'<b>制作サンプル（モデルケース）</b>｜これはMOCOCOの制作見本として作られた架空の店舗のデモサイトです。実在の店舗ではなく、実際の注文・決済は行われません。',
+  nav1:'商品一覧',navBrand:'私たちについて',navJournal:'ジャーナル',nav2:'ご利用ガイド',nav3:'お知らせ',cart:'カート',cartTitle:'ショッピングカート',crumbHome:'トップ',
+  heroTag:'2026 Winter Collection',heroTitle:'毎日に、ちょうどいい<br>心地よさを。',heroText:'つむぎ堂は、台所・リビング・水まわりの「長く使える定番」を集めた小さな雑貨店です。国内の作り手と選んだ道具を、税込の分かりやすい価格でお届けします。',heroCta1:'商品を見る',heroCta2:'配送・お支払いについて',
   trust1t:'8,000円以上で送料無料',trust1s:'全国一律770円／最短翌日発送',trust2t:'30日間 返品OK',trust2s:'未使用品は到着後30日まで対応',trust3t:'安心の決済',trust3s:'カード／コンビニ／銀行振込に対応',
-  prodTitle:'商品一覧',prodSub:'全12点・表示価格はすべて税込です',taxIncl:'税込',detail:'詳しく見る',add:'カートに入れる',
-  guideTitle:'配送・お支払い・返品',guideSub:'ご注文の前にご確認ください',
-  g1t:'🚚 配送について',g1a:'全国一律 770円（税込）',g1b:'お買い上げ合計 8,000円以上で送料無料',g1c:'14時までのご注文は当日発送（土日祝を除く）',g1d:'配送業者：ヤマト運輸／日時指定可',
-  g2t:'💳 お支払いについて',g2a:'クレジットカード（VISA／Mastercard／JCB／AMEX）',g2b:'コンビニ払い（前払い・手数料無料）',g2c:'銀行振込（前払い・振込手数料はお客様負担）',g2d:'表示価格はすべて税込です',
-  g3t:'↩️ 返品・交換について',g3a:'未使用品は到着後30日以内に限り返品可',g3b:'不良品は到着後7日以内にご連絡ください（送料当店負担で交換）',g3c:'食品・セール品は返品対象外です',
-  newsTitle:'お知らせ・ブログ',newsSub:'入荷情報と、道具の使い方のコラム',tagStock:'入荷',tagColumn:'コラム',tagInfo:'お知らせ',
-  n1:'冬の新作「ひのきのアロマキャンドル」が入荷しました',n2:'長く使うための、リネンクロスの洗い方と乾かし方',n3:'年末年始の発送スケジュールについて',
+  catTitle:'カテゴリから探す',tileKitchen:'キッチン',tileKitchenSub:'器と台所の道具',tileLiving:'リビング',tileLivingSub:'くつろぎのしつらえ',tileBath:'バス・ケア',tileBathSub:'水まわりのケア用品',tilePaper:'文具・紙もの',
+  prodTitle:'商品一覧',prodSub:'全12点・表示価格はすべて税込です',allProducts:'すべての商品を見る',taxIncl:'税込',detail:'詳しく見る',add:'カートに入れる',buyNow:'今すぐ購入',
+  shopIntro:'カテゴリで絞り込み、キーワード検索と並び替えができます。表示価格はすべて税込です。',searchPh:'商品名で検索',sortRecommend:'おすすめ順',sortPriceAsc:'価格の安い順',sortPriceDesc:'価格の高い順',sortName:'名前順',noResult:'条件に合う商品が見つかりませんでした。',resultUnit:'点の商品',
+  storyTitle:'つむぎ堂のこと',story1h:'作り手の手から、<br>毎日の食卓へ。',story1p:'つむぎ堂の器や道具は、国内の小さな工房で一つひとつ作られています。機械の均一さではなく、手の跡が残る素朴な表情こそが、毎日使う道具の心地よさだと考えています。仕入れの際は必ず工房を訪ね、作り手と話し、自分の手で確かめたものだけを並べます。',brandMore:'私たちについて詳しく',
+  story2h:'道具は、暮らしの<br>いちばん近くにある。',story2p:'朝のお茶、夕方の食卓、眠る前のひととき。暮らしの何気ない場面に寄り添う道具は、丈夫で、手入れがしやすく、長く愛せることがいちばんです。つむぎ堂は「買い替え」ではなく「使い続ける」ための道具を、素材と作りの理由とともにお届けします。',
+  journalTitle:'ジャーナル',journalSub:'道具の選び方と、手入れの読みもの',journalMore:'ジャーナル一覧へ',
+  galleryTitle:'日々の風景',gallerySub:'Instagramで日々のしつらえを発信しています',gal1:'今日の食卓',gal2:'午後のコーヒー',gal3:'玄関のしつらえ',gal4:'眠る前の灯り',
   lineBtn:'公式LINEで相談する',instaBtn:'Instagramで新作をチェック',
-  footAbout:'日々のくらしに寄り添う道具を集めた、小さな雑貨のオンラインストアです。※この店舗は制作サンプル用の架空の店舗です。',footGuide:'ご利用案内',footReturns:'返品・交換について',footContact:'お問い合わせ',
+  newsTitle:'お知らせ',newsSub:'入荷情報と店舗からのご案内',newsMore:'お知らせ一覧へ',tagStock:'入荷',tagColumn:'コラム',tagInfo:'お知らせ',
+  specMaterial:'素材',specSize:'サイズ・容量',specCare:'お手入れ方法',specDelivery:'配送目安',deliveryText:'在庫あり／通常2〜3営業日で発送',qty:'数量',relatedTitle:'関連商品',
+  brandTitle:'私たちについて',brandIntro:'つむぎ堂は、毎日の暮らしに寄り添う道具を集めた、小さな雑貨のオンラインストアです。',
+  brandPhilosophyH:'理念 — 「長く使える定番」を届ける',brandPhilosophy1:'私たちが扱うのは、流行を追う道具ではありません。十年後も同じように使える形、飽きのこない色、手に馴染む重さ。台所・リビング・水まわりの「定番」を、作り手と一緒に選び抜いています。',brandPhilosophy2:'道具は使ってこそ育ちます。ガラスは光を受けて表情を変え、真鍮は少しずつ深い色へ、リネンは洗うほどに柔らかく。その変化まで含めて楽しめる素材だけを扱うことが、私たちの約束です。',
+  brandMaterialH:'素材へのこだわり',brandMaterial1:'天然素材を基本とし、素材の出所が分かるものを選びます',brandMaterial2:'口に触れるもの、手に触れるものは、仕上げの安全性を確認します',brandMaterial3:'手入れしながら長く使えることを、選定の条件にしています',
+  brandCraftH:'作り手とともに',brandCraft1:'仕入れの際は工房を訪ね、作る工程を見せてもらい、作り手の考えを聞きます。量は少なくても、一つひとつの背景が分かる道具だけを並べる。小さな店だからこそできる選び方を大切にしています。',
+  brandCraft2h:'手の跡が残る、<br>という価値。',brandCraft2p:'ろくろの回転、吹きガラスの息づかい、布を織る音。道具が生まれる場所には、いつも人の手の動きがあります。その手の跡は「個体差」ではなく、その道具だけの表情です。写真と文章で、作り手の仕事をできる限りお伝えします。',
+  shopInfoH:'店舗情報',shopInfoName:'店舗名',shopInfoNameV:'つむぎ堂 南青山店（架空の店舗）',shopInfoAddr:'所在地',shopInfoAddrV:'東京都港区南青山0-0-0（サンプル表記）',shopInfoHours:'営業時間',shopInfoHoursV:'10:00–18:00（水曜定休）',shopInfoMail:'お問い合わせ',sampleNoteShop:'※ 店舗情報は制作サンプル用の架空の内容です。実在の店舗・住所ではありません。',
+  guideTitle:'ご利用ガイド',guideIntro:'ご注文の流れから、配送・返品まで。初めての方も安心してご利用いただけるようまとめました。',flowH:'ご注文の流れ',
+  flow1h:'商品を選ぶ',flow1p:'カテゴリや検索から商品を探し、カートに入れます。',flow2h:'情報入力',flow2p:'お名前・お届け先・お支払い方法を入力します。',flow3h:'内容確認・注文確定',flow3p:'注文内容を確認し、確定すると注文番号が発行されます。',flow4h:'発送・お届け',flow4p:'通常2〜3営業日で発送。配送会社の追跡番号をメールでお知らせします。',
+  g1t:'配送と送料',g1a:'全国一律 770円（税込）',g1b:'お買い上げ合計 8,000円以上で送料無料',g1c:'14時までのご注文は当日発送（土日祝を除く）',g1d:'配送業者：ヤマト運輸／日時指定可',shipNote2:'沖縄・離島など一部地域は、追加送料をいただく場合があります。その場合は注文確認メールでご案内します。配送日時の指定は、ご注文から3日目以降の日付で承ります。',
+  g2t:'お支払いについて',g2a:'クレジットカード（VISA／Mastercard／JCB／AMEX）',g2b:'コンビニ払い（前払い・手数料無料）',g2c:'銀行振込（前払い・振込手数料はお客様負担）',g2d:'表示価格はすべて税込です',payNote:'コンビニ払い・銀行振込は、ご入金の確認後に発送手配に入ります。ご注文から7日以内にご入金がない場合、注文は自動的にキャンセルとなります。',
+  g3t:'返品・交換について',g3a:'未使用品は到着後30日以内に限り返品可',g3b:'不良品は到着後7日以内にご連絡ください（送料当店負担で交換）',g3c:'食品・セール品は返品対象外です',returnNote:'返品をご希望の場合は、まずお問い合わせページまたはメールでご連絡ください。返送先をご案内します。お客様都合の返品の場合、返送料はお客様のご負担となります。返金は商品到着確認後、5営業日以内にご注文時のお支払い方法へ行います。',
+  giftH:'ギフト包装について',giftP:'ご注文手続きの備考欄で「ギフト包装希望」とお知らせいただければ、簡易包装（無料）でお包みします。メッセージカードの同梱も可能です。納品書には金額を記載しない形で発行できます。',faqMore:'よくある質問を見る',
+  faqTitle:'よくある質問',faqIntro:'お問い合わせの前に、こちらもご確認ください。解決しない場合はお問い合わせページからご連絡ください。',contactMore:'お問い合わせページへ',
+  legalTitle:'特定商取引法に基づく表記',sampleNoteLegal:'※ このページは制作サンプル用の架空の事業者情報です。実在の事業者ではありません。',
+  legalSeller:'販売業者',legalSellerV:'つむぎ堂（架空の事業者）',legalManager:'運営責任者',legalManagerV:'山田 花子（架空の人物）',legalAddr:'所在地',legalAddrV:'東京都港区南青山0-0-0（サンプル表記）',legalMail:'メールアドレス',legalHours:'受付時間',legalHoursV:'平日10:00–17:00（土日祝・年末年始を除く）',
+  legalPrice:'販売価格',legalPriceV:'各商品ページに税込価格で表示しています',legalExtra:'商品代金以外の必要料金',legalExtraV:'送料770円（税込・8,000円以上のご注文で無料）。銀行振込の場合は振込手数料がお客様負担となります',
+  legalPayTiming:'お支払い時期',legalPayTimingV:'クレジットカード：ご注文確定時／コンビニ払い・銀行振込：ご注文から7日以内（前払い）',legalDelivery:'商品の引渡時期',legalDeliveryV:'ご注文・ご入金確認後、通常2〜3営業日以内に発送します',
+  legalReturn:'返品・交換',legalReturnV:'未使用品は到着後30日以内に限り返品可（返送料はお客様負担）。不良品は到着後7日以内にご連絡ください（送料当店負担で交換）',
+  privacyTitle:'プライバシーポリシー',sampleNotePrivacy:'※ このページは制作サンプル用の文面です。架空の店舗を想定した表記となっています。',privIntro:'つむぎ堂（以下「当店」）は、お客様の個人情報を適切に取り扱うため、以下の方針を定めます。',
+  priv1h:'1. 取得する情報',priv1p:'ご注文・お問い合わせの際に、お名前、ご住所、電話番号、メールアドレス、お支払いに関する情報を取得します。',
+  priv2h:'2. 利用目的',priv2p:'取得した情報は、商品の発送、ご注文内容の確認、お問い合わせへの回答、サービス改善のためにのみ利用します。',
+  priv3h:'3. 第三者提供',priv3p:'法令に基づく場合を除き、お客様の同意なく第三者に個人情報を提供することはありません。配送業務の委託先（配送業者）には、配送に必要な範囲でのみ情報を提供します。',
+  priv4h:'4. 安全管理',priv4p:'個人情報の漏えい・滅失・改ざんを防ぐため、アクセス制限などの適切な安全管理措置を講じます。',
+  priv5h:'5. 開示・訂正・削除',priv5p:'ご本人からの請求に応じて、保有する個人情報の開示・訂正・削除に速やかに対応します。お問い合わせ窓口までご連絡ください。',
+  priv6h:'6. お問い合わせ窓口',
+  contactTitle:'お問い合わせ',contactIntro:'商品やご注文についてのご質問は、こちらからお送りください。通常2営業日以内に返信します。',
+  contactType:'お問い合わせ種別',ctProduct:'商品について',ctOrder:'ご注文・配送について',ctReturn:'返品・交換について',ctOther:'その他',contactBody:'お問い合わせ内容',
+  contactDemoNote:'※ デモサイトのため、このフォームから実際にメッセージが送信されることはありません。',contactSend:'送信する',contactSentTitle:'お問い合わせを受け付けました',contactSentText:'送信が完了しました（デモ表示）。実際の返信メールは送信されません。',
   coTitle:'ご注文手続き',s1:'1. 情報入力',s2:'2. 内容確認',s3:'3. 注文完了',
   fName:'お名前',fNamePh:'例）山田 花子',fMail:'メールアドレス',fAddr:'お届け先住所',fAddrPh:'例）東京都港区南青山0-0-0',fPay:'お支払い方法',payCard:'クレジットカード',payConbini:'コンビニ払い',payBank:'銀行振込',
   demoNote:'※ デモサイトのため、このフォームから実際の注文・決済は行われません。入力内容が外部に送信されることもありません。',demoNote2:'※ デモサイトのため、「注文を確定する」を押しても実際の決済は行われません。',
   toConfirm:'確認画面へ進む',backShop:'買い物を続ける',placeOrder:'注文を確定する',backForm:'入力に戻る',
   doneTitle:'ご注文ありがとうございました',doneText:'注文が完了しました（デモ表示）。確認メールは送信されません。',backTop:'トップへ戻る',
-  empty:'カートは空です',subtotal:'小計',shipping:'送料',total:'合計（税込）',free:'無料',toFree:'送料無料まであと',yen:'円',
-  added:'カートに追加しました',qty:'数量',remove:'削除',checkout:'購入手続きへ進む',
-  cItems:'ご注文内容',cName:'お名前',cMail:'メールアドレス',cAddr:'お届け先住所',cPay:'お支払い方法',spec:'仕様',badgePopular:'人気',badgeNew:'新着',
-  fillAlert:'お名前・メールアドレス・お届け先住所を入力してください（デモのため形式チェックのみ行います）。',demoLinkMsg:'デモサイトのため、このリンクは動作しません（実店舗では公式アカウントへ遷移します）。'},
- en:{band:'DESIGN SAMPLE (MODEL CASE) — This is a fictional demo store created by MOCOCO. It is not a real shop; no orders or payments are processed.',
-  nav1:'Products',nav2:'Shipping & Payment',nav3:'News',cart:'Cart',cartTitle:'Shopping Cart',
+  empty:'カートは空です',subtotal:'小計',shipping:'送料',total:'合計（税込）',free:'無料',toFree:'送料無料まであと',
+  added:'カートに追加しました',remove:'削除',checkout:'購入手続きへ進む',
+  cItems:'ご注文内容',cName:'お名前',cMail:'メールアドレス',cAddr:'お届け先住所',cPay:'お支払い方法',badgePopular:'人気',badgeNew:'新着',
+  footAbout:'日々のくらしに寄り添う道具を集めた、小さな雑貨のオンラインストアです。※この店舗は制作サンプル用の架空の店舗です。',footShop:'お買い物',footGuide:'ご利用案内',footContact:'お問い合わせ・お支払い',
+  fillAlert:'お名前・メールアドレス・お届け先住所を入力してください（デモのため形式チェックのみ行います）。',fillContactAlert:'お名前・メールアドレス・お問い合わせ内容を入力してください。',demoLinkMsg:'デモサイトのため、このリンクは動作しません（実店舗では公式アカウントへ遷移します）。'},
+ en:{band:'<b>DESIGN SAMPLE (MODEL CASE)</b> — This is a fictional demo store created by MOCOCO. It is not a real shop; no orders or payments are processed.',
+  nav1:'Products',navBrand:'About Us',navJournal:'Journal',nav2:'Guide',nav3:'News',cart:'Cart',cartTitle:'Shopping Cart',crumbHome:'Home',
   heroTag:'2026 Winter Collection',heroTitle:'Everyday comfort,<br>just right.',heroText:'TSUMUGIDO is a small goods store offering long-lasting staples for the kitchen, living room and bath — chosen with Japanese makers, at clear tax-included prices.',heroCta1:'Shop products',heroCta2:'Shipping & payment',
   trust1t:'Free shipping over ¥8,000',trust1s:'Flat ¥770 nationwide / ships next day',trust2t:'30-day returns',trust2s:'Unused items within 30 days of delivery',trust3t:'Secure payment',trust3s:'Card / convenience store / bank transfer',
-  prodTitle:'Products',prodSub:'12 items — all prices include tax',taxIncl:'incl. tax',detail:'Details',add:'Add to cart',
-  guideTitle:'Shipping, Payment & Returns',guideSub:'Please check before ordering',
-  g1t:'🚚 Shipping',g1a:'Flat ¥770 nationwide (tax incl.)',g1b:'Free shipping on orders over ¥8,000',g1c:'Orders by 2pm ship the same day (excl. weekends/holidays)',g1d:'Carrier: Yamato Transport / scheduled delivery available',
-  g2t:'💳 Payment',g2a:'Credit card (VISA / Mastercard / JCB / AMEX)',g2b:'Convenience store payment (prepaid, no fee)',g2c:'Bank transfer (prepaid; transfer fee borne by customer)',g2d:'All prices include tax',
-  g3t:'↩️ Returns & Exchanges',g3a:'Unused items may be returned within 30 days of delivery',g3b:'For defective items, contact us within 7 days (we cover return shipping)',g3c:'Food and sale items are non-returnable',
-  newsTitle:'News & Blog',newsSub:'New arrivals and care tips',tagStock:'New',tagColumn:'Column',tagInfo:'Info',
-  n1:'New for winter: our Hinoki aroma candle has arrived',n2:'How to wash and dry linen cloths so they last',n3:'Holiday shipping schedule',
+  catTitle:'Shop by Category',tileKitchen:'Kitchen',tileKitchenSub:'Vessels & kitchen tools',tileLiving:'Living',tileLivingSub:'Comforts for the living room',tileBath:'Bath & Care',tileBathSub:'Care for the water side',tilePaper:'Stationery',
+  prodTitle:'Products',prodSub:'12 items — all prices include tax',allProducts:'View all products',taxIncl:'incl. tax',detail:'Details',add:'Add to cart',buyNow:'Buy now',
+  shopIntro:'Filter by category, search by keyword and sort. All prices include tax.',searchPh:'Search products',sortRecommend:'Recommended',sortPriceAsc:'Price: low to high',sortPriceDesc:'Price: high to low',sortName:'Name',noResult:'No products match your conditions.',resultUnit:'items',
+  storyTitle:'About TSUMUGIDO',story1h:'From the maker’s hands,<br>to your table.',story1p:'Our vessels and tools are made one by one in small Japanese workshops. We believe the trace of the hand — not machine uniformity — is what makes an everyday tool comfortable. We visit every workshop, talk with the makers, and stock only what we have held in our own hands.',brandMore:'More about us',
+  story2h:'Tools live closest<br>to daily life.',story2p:'Morning tea, the evening table, a quiet moment before sleep. The tools that accompany ordinary moments should be sturdy, easy to care for, and loved for a long time. TSUMUGIDO delivers tools to keep using — not to replace — together with the reasons behind their materials and making.',
+  journalTitle:'Journal',journalSub:'Notes on choosing and caring for your tools',journalMore:'All journal articles',
+  galleryTitle:'Daily Scenes',gallerySub:'We share everyday styling on Instagram',gal1:'Today’s table',gal2:'Afternoon coffee',gal3:'Entryway styling',gal4:'Light before sleep',
   lineBtn:'Chat on LINE',instaBtn:'See new items on Instagram',
-  footAbout:'A small online store of everyday goods. *This is a fictional store created as a design sample.',footGuide:'Guide',footReturns:'Returns & exchanges',footContact:'Contact',
+  newsTitle:'News',newsSub:'New arrivals and store announcements',newsMore:'All news',tagStock:'New',tagColumn:'Column',tagInfo:'Info',
+  specMaterial:'Material',specSize:'Size / Capacity',specCare:'Care',specDelivery:'Delivery',deliveryText:'In stock — ships in 2–3 business days',qty:'Qty',relatedTitle:'Related Products',
+  brandTitle:'About Us',brandIntro:'TSUMUGIDO is a small online store of goods that accompany everyday life.',
+  brandPhilosophyH:'Our Philosophy — Staples That Last',brandPhilosophy1:'We do not chase trends. Shapes that work in ten years, colors that never tire, weights that sit well in the hand — we choose the staples of kitchen, living room and bath together with their makers.',brandPhilosophy2:'Tools grow as you use them. Glass changes with the light, brass deepens in color, linen softens with washing. We only handle materials whose aging you can enjoy.',
+  brandMaterialH:'On Materials',brandMaterial1:'Natural materials first, with traceable origins',brandMaterial2:'Safety of finishes is confirmed for anything that touches food or skin',brandMaterial3:'Everything we stock can be cared for and used for a long time',
+  brandCraftH:'With the Makers',brandCraft1:'We visit workshops, watch the process and listen to the makers. The quantity may be small, but every piece on our shelf has a known background — a way of choosing only a small store can manage.',
+  brandCraft2h:'The value of<br>the hand’s trace.',brandCraft2p:'The turning wheel, the breath of blown glass, the sound of the loom. Where tools are born, there are always hands at work. That trace is not “variation” — it is the face of that single piece. We share the makers’ work in photos and words as fully as we can.',
+  shopInfoH:'Store Information',shopInfoName:'Store',shopInfoNameV:'TSUMUGIDO Minami-Aoyama (fictional store)',shopInfoAddr:'Address',shopInfoAddrV:'0-0-0 Minami-Aoyama, Minato-ku, Tokyo (sample address)',shopInfoHours:'Hours',shopInfoHoursV:'10:00–18:00 (closed Wednesdays)',shopInfoMail:'Contact',sampleNoteShop:'* Store information is fictional content for this design sample. It is not a real store or address.',
+  guideTitle:'User Guide',guideIntro:'From ordering to delivery and returns — everything first-time customers need.',flowH:'How to Order',
+  flow1h:'Choose products',flow1p:'Browse by category or search, and add items to your cart.',flow2h:'Enter details',flow2p:'Enter your name, delivery address and payment method.',flow3h:'Review & place order',flow3p:'Review your order and confirm — an order number is issued.',flow4h:'Shipping & delivery',flow4p:'Ships in 2–3 business days. We email the carrier tracking number.',
+  g1t:'Shipping & Fees',g1a:'Flat ¥770 nationwide (tax incl.)',g1b:'Free shipping on orders over ¥8,000',g1c:'Orders by 2pm ship the same day (excl. weekends/holidays)',g1d:'Carrier: Yamato Transport / scheduled delivery available',shipNote2:'Some remote areas may incur an additional fee, which we will note in your order confirmation email. Delivery dates can be specified from the third day after ordering.',
+  g2t:'Payment',g2a:'Credit card (VISA / Mastercard / JCB / AMEX)',g2b:'Convenience store payment (prepaid, no fee)',g2c:'Bank transfer (prepaid; transfer fee borne by customer)',g2d:'All prices include tax',payNote:'Convenience store and bank transfer orders are prepared after payment is confirmed. Orders unpaid after 7 days are automatically cancelled.',
+  g3t:'Returns & Exchanges',g3a:'Unused items may be returned within 30 days of delivery',g3b:'For defective items, contact us within 7 days (we cover return shipping)',g3c:'Food and sale items are non-returnable',returnNote:'To return an item, contact us first via the contact page or email for the return address. Return shipping for change-of-mind returns is borne by the customer. Refunds are made to the original payment method within 5 business days after the item arrives.',
+  giftH:'Gift Wrapping',giftP:'Tell us “gift wrapping” in the order notes and we will wrap your order simply, free of charge. A message card can be enclosed, and the delivery note can be issued without prices.',faqMore:'See FAQ',
+  faqTitle:'FAQ',faqIntro:'Please check here before contacting us. If your question remains, use the contact page.',contactMore:'Go to contact page',
+  legalTitle:'Legal Notice (Act on Specified Commercial Transactions)',sampleNoteLegal:'* This page shows fictional business information for a design sample. It is not a real business.',
+  legalSeller:'Seller',legalSellerV:'TSUMUGIDO (fictional business)',legalManager:'Operations Manager',legalManagerV:'Hanako Yamada (fictional person)',legalAddr:'Address',legalAddrV:'0-0-0 Minami-Aoyama, Minato-ku, Tokyo (sample address)',legalMail:'Email',legalHours:'Hours',legalHoursV:'Weekdays 10:00–17:00 (excl. weekends, holidays, New Year)',
+  legalPrice:'Prices',legalPriceV:'Shown tax-included on each product page',legalExtra:'Additional Charges',legalExtraV:'Shipping ¥770 (tax incl.; free over ¥8,000). Bank transfer fees are borne by the customer',
+  legalPayTiming:'Payment Timing',legalPayTimingV:'Credit card: at order confirmation / convenience store & bank transfer: within 7 days of ordering (prepaid)',legalDelivery:'Delivery Timing',legalDeliveryV:'Ships within 2–3 business days after order/payment confirmation',
+  legalReturn:'Returns & Exchanges',legalReturnV:'Unused items within 30 days of delivery (return shipping on customer). Defective items: contact within 7 days for exchange with shipping on us',
+  privacyTitle:'Privacy Policy',sampleNotePrivacy:'* This page is sample text for a fictional store, written for this design sample.',privIntro:'TSUMUGIDO (“we”) handles customers’ personal information under the following policy.',
+  priv1h:'1. Information We Collect',priv1p:'When you order or contact us, we collect your name, address, phone number, email address and payment-related information.',
+  priv2h:'2. Purpose of Use',priv2p:'Collected information is used only for shipping products, confirming orders, answering inquiries and improving our service.',
+  priv3h:'3. Disclosure to Third Parties',priv3p:'We do not provide personal information to third parties without consent, except as required by law. Delivery carriers receive only the information necessary for delivery.',
+  priv4h:'4. Security',priv4p:'We apply appropriate safeguards, including access restrictions, to prevent leakage, loss or alteration of personal information.',
+  priv5h:'5. Disclosure, Correction, Deletion',priv5p:'On request, we promptly disclose, correct or delete the personal information we hold about you. Please contact our desk.',
+  priv6h:'6. Contact Desk',
+  contactTitle:'Contact',contactIntro:'Questions about products or orders are welcome here. We reply within two business days.',
+  contactType:'Inquiry type',ctProduct:'About a product',ctOrder:'About an order / delivery',ctReturn:'About returns / exchanges',ctOther:'Other',contactBody:'Your message',
+  contactDemoNote:'* Demo site: this form does not actually send any message.',contactSend:'Send',contactSentTitle:'Your inquiry has been received',contactSentText:'Sending is complete (demo display). No reply email will actually be sent.',
   coTitle:'Checkout',s1:'1. Details',s2:'2. Review',s3:'3. Done',
   fName:'Name',fNamePh:'e.g. Hanako Yamada',fMail:'Email address',fAddr:'Delivery address',fAddrPh:'e.g. Minato-ku, Tokyo',fPay:'Payment method',payCard:'Credit card',payConbini:'Convenience store',payBank:'Bank transfer',
-  demoNote:'* Demo site: no real order or payment will be made, and nothing you type is sent anywhere.',demoNote2:'* Demo site: pressing "Place order" will not process any payment.',
+  demoNote:'* Demo site: no real order or payment will be made, and nothing you type is sent anywhere.',demoNote2:'* Demo site: pressing “Place order” will not process any payment.',
   toConfirm:'Review order',backShop:'Continue shopping',placeOrder:'Place order',backForm:'Back to form',
   doneTitle:'Thank you for your order',doneText:'Your order is complete (demo display). No confirmation email will be sent.',backTop:'Back to top',
-  empty:'Your cart is empty',subtotal:'Subtotal',shipping:'Shipping',total:'Total (incl. tax)',free:'Free',toFree:'to free shipping: ',yen:'',
-  added:'Added to cart',qty:'Qty',remove:'Remove',checkout:'Proceed to checkout',
-  cItems:'Your order',cName:'Name',cMail:'Email',cAddr:'Address',cPay:'Payment',spec:'Details',badgePopular:'Popular',badgeNew:'New',
-  fillAlert:'Please fill in your name, email and address (demo: format check only).',demoLinkMsg:'Demo link — in a live store this opens the official account.'}
+  empty:'Your cart is empty',subtotal:'Subtotal',shipping:'Shipping',total:'Total (incl. tax)',free:'Free',toFree:'to free shipping: ',
+  added:'Added to cart',remove:'Remove',checkout:'Proceed to checkout',
+  cItems:'Your order',cName:'Name',cMail:'Email',cAddr:'Address',cPay:'Payment',badgePopular:'Popular',badgeNew:'New',
+  footAbout:'A small online store of everyday goods. *This is a fictional store created as a design sample.',footShop:'Shopping',footGuide:'Guide',footContact:'Contact & Payment',
+  fillAlert:'Please fill in your name, email and address (demo: format check only).',fillContactAlert:'Please fill in your name, email and message.',demoLinkMsg:'Demo link — in a live store this opens the official account.'}
 };
+
+/* ============ state & helpers ============ */
 let lang = 'ja';
 let cart = {}; /* id -> qty */
-let currentCat = 'all';
-let modalId = null, modalQty = 1;
+let homeCat = 'all';
+let shopCat = 'all', shopQuery = '', shopSort = 'recommend';
+let pdId = null, pdQty = 1, pdImg = 'main';
 const FREE_SHIP = 8000, SHIP_FEE = 770;
 const t = k => I18N[lang][k];
 const yen = n => '¥' + n.toLocaleString('ja-JP');
 const prod = id => PRODUCTS.find(p => p.id === id);
 const catName = id => { const c = CATS.find(c => c.id === id); return c ? c[lang] : id; };
-
-function renderChips(){
-  document.getElementById('catChips').innerHTML = CATS.map(c =>
-    `<button class="chip ${c.id===currentCat?'active':''}" onclick="setCat('${c.id}')">${c[lang]}</button>`).join('');
+const VIEWS = ['home','shop','product','brand','guide','faq','legal','privacy','journal','article','news','contact','checkout'];
+function showView(name){
+  VIEWS.forEach(v => document.getElementById('view-'+v).classList.toggle('active', v === name));
+  closeAll(); closeMenu(); window.scrollTo({top:0});
 }
-function setCat(id){ currentCat = id; renderChips(); renderGrid(); }
-function renderGrid(){
-  const list = PRODUCTS.filter(p => currentCat==='all' || p.cat===currentCat);
-  document.getElementById('productGrid').innerHTML = list.map(p => `
+function toggleMenu(){ document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMenu(){ const m = document.getElementById('mobileNav'); if(m) m.classList.remove('open'); }
+function showHome(){ showView('home'); }
+function showPage(name){ showView(name); }
+function showShop(cat){
+  if(cat) shopCat = cat;
+  showView('shop'); renderShop();
+}
+
+/* ============ product cards ============ */
+function cardHTML(p){
+  return `
    <article class="pcard">
-     <div class="pthumb" style="background:${p.bg}">
+     <div class="pthumb" onclick="openProductView(${p.id})">
        ${p.badge ? `<span class="badge ${p.badge==='new'?'new':''}">${p.badge==='new'?t('badgeNew'):t('badgePopular')}</span>` : ''}
-       ${p.icon}
+       <img src="${p.img}" alt="${p[lang].name}" loading="lazy">
      </div>
      <div class="pbody">
        <span class="pcat">${catName(p.cat)}</span>
-       <span class="pname">${p[lang].name}</span>
+       <span class="pname" onclick="openProductView(${p.id})">${p[lang].name}</span>
        <span class="pdesc">${p[lang].desc}</span>
        <span class="pprice">${yen(p.price)} <small>${t('taxIncl')}</small></span>
        <div class="padd">
-         <button onclick="openProduct(${p.id})">${t('detail')}</button>
+         <button onclick="openProductView(${p.id})">${t('detail')}</button>
          <button class="add" onclick="addToCart(${p.id},1)">${t('add')}</button>
        </div>
      </div>
-   </article>`).join('');
+   </article>`;
 }
-function openProduct(id){
-  const p = prod(id); modalId = id; modalQty = 1;
-  document.getElementById('modalArt').style.background = p.bg;
-  document.getElementById('modalArt').innerHTML = p.icon;
-  document.getElementById('modalCopy').innerHTML = `
-    <span class="pcat">${catName(p.cat)}</span>
-    <h3>${p[lang].name}</h3>
-    <p class="pdesc">${p[lang].desc}</p>
-    <div class="pprice" style="font-size:22px">${yen(p.price)} <small>${t('taxIncl')}</small></div>
-    <div class="spec">${t('spec')}：${lang==='ja' ? '在庫あり／通常2〜3営業日で発送' : 'In stock / ships in 2–3 business days'}</div>
-    <div class="qty-row">
-      <span style="font-size:13px;font-weight:700">${t('qty')}</span>
-      <span class="qty"><button onclick="chgModalQty(-1)">−</button><span id="modalQty">1</span><button onclick="chgModalQty(1)">＋</button></span>
-    </div>
-    <button class="checkout-btn" onclick="addToCart(modalId, modalQty); closeAll(); openCart();">${t('add')}</button>`;
-  document.getElementById('productModal').classList.add('show');
-  document.getElementById('overlay').classList.add('show');
+function chipsHTML(current, fn){
+  return CATS.map(c => `<button class="chip ${c.id===current?'active':''}" onclick="${fn}('${c.id}')">${c[lang]}</button>`).join('');
 }
-function chgModalQty(d){ modalQty = Math.max(1, modalQty + d); document.getElementById('modalQty').textContent = modalQty; }
+function renderHome(){
+  document.getElementById('homeChips').innerHTML = chipsHTML(homeCat, 'setHomeCat');
+  const list = PRODUCTS.filter(p => homeCat==='all' || p.cat===homeCat);
+  document.getElementById('homeGrid').innerHTML = list.map(cardHTML).join('');
+  document.getElementById('homeJournal').innerHTML = ARTICLES.map(journalCardHTML).join('');
+  document.getElementById('homeNews').innerHTML = NEWS.slice(0,3).map(newsHTML).join('');
+}
+function setHomeCat(id){ homeCat = id; renderHome(); }
+function journalCardHTML(a){
+  return `<article class="jcard" onclick="openArticle(${a.id})">
+    <div class="jimg"><img src="${a.img}" alt="${a[lang].title}" loading="lazy"></div>
+    <time>${a.date}</time><h3>${a[lang].title}</h3><p>${a[lang].lead}</p></article>`;
+}
+function newsHTML(n){
+  return `<div class="news-item"><time>${n.date}</time><span class="tag">${t(n.tag)}</span><span>${n[lang]}</span></div>`;
+}
+
+/* ============ shop (search / sort) ============ */
+function renderShop(){
+  document.getElementById('shopChips').innerHTML = chipsHTML(shopCat, 'setShopCat');
+  let list = PRODUCTS.filter(p => shopCat==='all' || p.cat===shopCat);
+  if(shopQuery){
+    const q = shopQuery.toLowerCase();
+    list = list.filter(p => p.ja.name.toLowerCase().includes(q) || p.en.name.toLowerCase().includes(q) || p.ja.desc.includes(q) || p.en.desc.toLowerCase().includes(q));
+  }
+  if(shopSort === 'priceAsc') list = [...list].sort((a,b) => a.price - b.price);
+  if(shopSort === 'priceDesc') list = [...list].sort((a,b) => b.price - a.price);
+  if(shopSort === 'nameAsc') list = [...list].sort((a,b) => a[lang].name.localeCompare(b[lang].name, lang==='ja'?'ja':'en'));
+  document.getElementById('resultCount').textContent = list.length + ' ' + t('resultUnit');
+  document.getElementById('shopGrid').innerHTML = list.map(cardHTML).join('');
+  document.getElementById('noResult').style.display = list.length ? 'none' : 'block';
+}
+function setShopCat(id){ shopCat = id; renderShop(); }
+function onSearchInput(){ shopQuery = document.getElementById('shopSearch').value.trim(); renderShop(); }
+function onSortChange(){ shopSort = document.getElementById('shopSort').value; renderShop(); }
+
+/* ============ product detail ============ */
+function openProductView(id){
+  const p = prod(id); pdId = id; pdQty = 1; pdImg = 'main';
+  document.getElementById('pdCrumbCat').textContent = catName(p.cat);
+  document.getElementById('pdCrumbName').textContent = p[lang].name;
+  document.getElementById('pdCat').textContent = catName(p.cat);
+  document.getElementById('pdName').textContent = p[lang].name;
+  document.getElementById('pdPrice').textContent = yen(p.price);
+  document.getElementById('pdDesc').textContent = p[lang].desc;
+  document.getElementById('pdMaterial').textContent = p[lang].material;
+  document.getElementById('pdSize').textContent = p[lang].size;
+  document.getElementById('pdCare').textContent = p[lang].care;
+  document.getElementById('pdDelivery').textContent = t('deliveryText');
+  document.getElementById('pdQty').textContent = '1';
+  setPdImg('main');
+  const rel = PRODUCTS.filter(x => x.cat === p.cat && x.id !== id).slice(0,3);
+  const relFill = rel.length ? rel : PRODUCTS.filter(x => x.id !== id).slice(0,3);
+  document.getElementById('relatedGrid').innerHTML = relFill.map(cardHTML).join('');
+  showView('product');
+}
+function setPdImg(which){
+  pdImg = which; const p = prod(pdId);
+  document.getElementById('pdMainImg').src = which === 'main' ? p.img : p.sub;
+  document.getElementById('pdMainImg').alt = p[lang].name;
+  document.getElementById('pdThumbs').innerHTML = ['main','sub'].map(w => `
+    <button class="${w===which?'active':''}" onclick="setPdImg('${w}')"><img src="${w==='main'?p.img:p.sub}" alt=""></button>`).join('');
+}
+function chgPdQty(d){
+  pdQty = Math.max(1, Math.min(99, pdQty + d));
+  document.getElementById('pdQty').textContent = pdQty;
+}
+function addFromDetail(goCheckoutAfter){
+  addToCart(pdId, pdQty);
+  if(goCheckoutAfter){ goCheckout(); } else { openCart(); }
+}
+
+/* ============ journal / news / faq / contact ============ */
+function renderJournal(){ document.getElementById('journalList').innerHTML = ARTICLES.map(journalCardHTML).join(''); }
+function openArticle(id){
+  const a = ARTICLES.find(x => x.id === id);
+  document.getElementById('articleCrumb').textContent = a[lang].title;
+  document.getElementById('articleTitle').textContent = a[lang].title;
+  document.getElementById('articleMeta').textContent = a.date + ' — Journal';
+  document.getElementById('articleImg').src = a.img;
+  document.getElementById('articleImg').alt = a[lang].title;
+  document.getElementById('articleBody').innerHTML = a[lang].body.join('');
+  showView('article');
+}
+function renderNewsAll(){ document.getElementById('newsListAll').innerHTML = NEWS.map(newsHTML).join(''); }
+function renderFaq(){
+  document.getElementById('faqList').innerHTML = FAQS.map((f,i) => `
+   <div class="faq-item" id="faq-${i}">
+     <button class="faq-q" onclick="toggleFaq(${i})"><span>${f[lang].q}</span><span class="mark">＋</span></button>
+     <div class="faq-a">${f[lang].a}</div>
+   </div>`).join('');
+}
+function toggleFaq(i){ document.getElementById('faq-'+i).classList.toggle('open'); }
+function sendContact(){
+  const name = document.getElementById('c-name').value.trim();
+  const mail = document.getElementById('c-mail').value.trim();
+  const body = document.getElementById('c-body').value.trim();
+  if(!name || !mail || !body){ alert(t('fillContactAlert')); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSent').style.display = 'block';
+  window.scrollTo({top:0});
+}
+
+/* ============ cart ============ */
 function addToCart(id, q){ cart[id] = (cart[id]||0) + q; updateCartUI(); showToast(t('added')); }
 function setQty(id, q){ if(q <= 0) delete cart[id]; else cart[id] = q; updateCartUI(); renderCart(); }
 function cartTotals(){
@@ -584,9 +1310,9 @@ function renderCart(){
   if(!ids.length){ body.innerHTML = `<div class="empty-cart">${t('empty')}</div>`; foot.innerHTML = ''; return; }
   body.innerHTML = ids.map(id => { const p = prod(+id); return `
    <div class="cart-item">
-     <div class="cart-thumb" style="background:${p.bg}">${p.icon}</div>
+     <img class="cart-thumb" src="${p.img}" alt="${p[lang].name}" onclick="closeAll();openProductView(${p.id})">
      <div>
-       <div class="ci-name">${p[lang].name}</div>
+       <div class="ci-name" onclick="closeAll();openProductView(${p.id})">${p[lang].name}</div>
        <div class="ci-price">${yen(p.price)} × ${cart[id]}</div>
        <span class="qty"><button onclick="setQty(${id},${cart[id]-1})">−</button><span>${cart[id]}</span><button onclick="setQty(${id},${cart[id]+1})">＋</button></span>
      </div>
@@ -606,17 +1332,11 @@ function renderCart(){
 function openCart(){ renderCart(); document.getElementById('cartDrawer').classList.add('show'); document.getElementById('overlay').classList.add('show'); }
 function closeAll(){
   document.getElementById('cartDrawer').classList.remove('show');
-  document.getElementById('productModal').classList.remove('show');
   document.getElementById('overlay').classList.remove('show');
 }
-function goCheckout(){
-  closeAll();
-  document.getElementById('homeView').classList.remove('active');
-  document.getElementById('checkoutView').classList.add('active');
-  showStep(1); window.scrollTo({top:0});
-}
-function backToShop(e){ if(e) e.preventDefault(); document.getElementById('checkoutView').classList.remove('active'); document.getElementById('homeView').classList.add('active'); window.scrollTo({top:0}); }
-function goHome(e){ e.preventDefault(); backToShop(e); }
+
+/* ============ checkout ============ */
+function goCheckout(){ showView('checkout'); showStep(1); }
 function showStep(n){
   ['coForm','coConfirm','coComplete'].forEach((id,i) => document.getElementById(id).style.display = (i === n-1 ? 'block' : 'none'));
   [1,2,3].forEach(i => document.getElementById('step'+i).classList.toggle('now', i === n));
@@ -653,16 +1373,19 @@ function showToast(msg){
   const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
 }
+
+/* ============ language ============ */
 function setLang(l){
   lang = l;
   document.getElementById('lang-ja').classList.toggle('active', l==='ja');
   document.getElementById('lang-en').classList.toggle('active', l==='en');
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(I18N[l][k] !== undefined) el.innerHTML = I18N[l][k]; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if(I18N[l][k] !== undefined) el.placeholder = I18N[l][k]; });
-  renderChips(); renderGrid();
+  renderHome(); renderShop(); renderJournal(); renderNewsAll(); renderFaq();
+  if(pdId && document.getElementById('view-product').classList.contains('active')) openProductView(pdId);
   if(document.getElementById('cartDrawer').classList.contains('show')) renderCart();
 }
-renderChips(); renderGrid(); updateCartUI();
+renderHome(); renderShop(); renderJournal(); renderNewsAll(); renderFaq(); updateCartUI();
 </script>
 </body>
 </html>
